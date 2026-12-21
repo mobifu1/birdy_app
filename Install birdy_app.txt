@@ -1,0 +1,17 @@
+Jetzt nur noch die 2 letzten Klicks bis zur fertigen iPhone-App:
+
+GitHub Pages einschalten (einmalig im Browser):
+
+Öffne direkt die Pages-Einstellungen deines Repositories:
+https://github.com/mobifu1/birdy_app/settings/pages
+Wähle unter Build and deployment → Source: Deploy from a branch.
+Stelle den Branch auf main und den Ordner auf / (root) → klicke auf Save.
+Warte ca. 1–2 Minuten, bis GitHub die Seite veröffentlicht hat.
+
+Auf deinem iPhone als App installieren:
+
+Öffne auf dem iPhone in Safari die Adresse:
+https://mobifu1.github.io/birdy_app/
+Tippe unten in der Mitte auf das Teilen-Symbol (Quadrat mit Pfeil nach oben).
+Scrolle nach unten und tippe auf „Zum Home-Bildschirm“ → oben rechts „Hinzufügen“.
+Öffne die neue Birdy-App vom Homescreen einmal im WLAN, bis oben rechts ✓ 340 Icons offline erscheint – ab dann ist deine App einsatzbereit!

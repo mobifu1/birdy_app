@@ -1,0 +1,61 @@
+{
+  "format": "birdy-walk",
+  "version": 1,
+  "walk": {
+    "id": "a7c9e120-54b2-4e8a-9c11-08f3d2a1b400",
+    "name": "Morgenrunde am Stausee",
+    "date": "2026-12-21",
+    "start_time": "2026-12-21T08:30:12+01:00",
+    "end_time": "2026-12-21T10:05:44+01:00",
+    "entries": [
+      {
+        "id": "e1",
+        "timestamp": "2026-12-21T08:40:31+01:00",
+        "species_de": "Graugans",
+        "icon": "Graugans.png",
+        "count": 10,
+        "observation_type": "gesehen",
+        "lat": 51.51424,
+        "lon": 7.46842,
+        "accuracy_m": 6.5,
+        "raw_transcript": "Birdy 10 Graugänse gesehen"
+      },
+      {
+        "id": "e2",
+        "timestamp": "2026-12-21T08:44:10+01:00",
+        "species_de": "Kleiber",
+        "icon": "Kleiber.png",
+        "count": 1,
+        "observation_type": "unbestimmt",
+        "lat": 51.51589,
+        "lon": 7.47015,
+        "accuracy_m": 4.8,
+        "raw_transcript": "Birdy einen Kleiber"
+      },
+      {
+        "id": "e3",
+        "timestamp": "2026-12-21T08:51:22+01:00",
+        "species_de": "Rotkehlchen",
+        "icon": "Rotkehlchen.png",
+        "count": 2,
+        "observation_type": "gehört",
+        "lat": 51.51672,
+        "lon": 7.4719,
+        "accuracy_m": 5.2,
+        "raw_transcript": "zwei Rotkehlchen gehört"
+      },
+      {
+        "id": "e4",
+        "timestamp": "2026-12-21T09:05:08+01:00",
+        "species_de": "Eisvogel",
+        "icon": "Eisvogel.png",
+        "count": 1,
+        "observation_type": "gesehen",
+        "lat": 51.51485,
+        "lon": 7.4731,
+        "accuracy_m": 4.1,
+        "raw_transcript": "einen Eisvogel gesehen"
+      }
+    ]
+  }
+}

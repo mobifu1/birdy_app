@@ -1,0 +1,4880 @@
+{
+  "version": 1,
+  "count": 328,
+  "species": [
+    {
+      "species_de": "Abdimstorch",
+      "species_en": "",
+      "icon": "Abdimstorch.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Abdimstörche"
+      ],
+      "phonetics": [
+        "01268274"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Alpenbirkenzeisig",
+      "species_en": "Lesser Redpoll",
+      "icon": "Alpenbirkenzeisig.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Alpenbirkenzeisige"
+      ],
+      "phonetics": [
+        "0516174684"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Alpendohle",
+      "species_en": "Yellow-billed Chough",
+      "icon": "Alpendohle.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Alpendohlen"
+      ],
+      "phonetics": [
+        "051625",
+        "0516256"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Alpensegler",
+      "species_en": "Alpine Swift",
+      "icon": "Alpensegler.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Alpenseglern"
+      ],
+      "phonetics": [
+        "05168457",
+        "051684576"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Alpenstrandläufer",
+      "species_en": "Dunlin",
+      "icon": "Alpenstrandläufer.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "051682762537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Amsel",
+      "species_en": "Eurasian Blackbird",
+      "icon": "Amsel.png",
+      "status": "Teilzieher",
+      "season": "3-10",
+      "aliases": [
+        "Amseln",
+        "Schwarzdrossel"
+      ],
+      "phonetics": [
+        "0685",
+        "06856",
+        "83782785"
+      ],
+      "common_rank": 0
+    },
+    {
+      "species_de": "Atlantiksturmtaucher",
+      "species_en": "Manx Shearwater",
+      "icon": "Atlantiksturmtaucher.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [],
+      "phonetics": [
+        "0256248276247"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Auerhuhn",
+      "species_en": "",
+      "icon": "Auerhuhn.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Auerhühner"
+      ],
+      "phonetics": [
+        "076",
+        "0767"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Austernfischer",
+      "species_en": "Eurasian Oystercatcher",
+      "icon": "Austernfischer.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Austernfischern"
+      ],
+      "phonetics": [
+        "08276387",
+        "082763876"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Bachpieper",
+      "species_en": "",
+      "icon": "Bachpieper.png",
+      "status": "",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "1417"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Bachstelze",
+      "species_en": "White Wagtail",
+      "icon": "Bachstelze.png",
+      "status": "Teilzieher",
+      "season": "2-11",
+      "aliases": [
+        "Bachstelzen"
+      ],
+      "phonetics": [
+        "148258",
+        "1482586"
+      ],
+      "common_rank": 28
+    },
+    {
+      "species_de": "Bartmeise",
+      "species_en": "Bearded Reedling",
+      "icon": "Bartmeise.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Bartmeisen"
+      ],
+      "phonetics": [
+        "17268",
+        "172686"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Basstölpel",
+      "species_en": "Northern Gannet",
+      "icon": "Basstölpel.png",
+      "status": "Teilzieher",
+      "season": "2-10",
+      "aliases": [],
+      "phonetics": [
+        "182515"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Baumfalke",
+      "species_en": "Eurasian Hobby",
+      "icon": "Baumfalke.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Baumfalken"
+      ],
+      "phonetics": [
+        "16354",
+        "163546"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Baumpieper",
+      "species_en": "Tree Pipit",
+      "icon": "Baumpieper.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "1617"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Bekassine",
+      "species_en": "Common Snipe",
+      "icon": "Bekassine.png",
+      "status": "Teilzieher",
+      "season": "3-11",
+      "aliases": [
+        "Bekassinen"
+      ],
+      "phonetics": [
+        "1486"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Bergente",
+      "species_en": "Greater Scaup",
+      "icon": "Bergente.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Bergenten"
+      ],
+      "phonetics": [
+        "17462",
+        "174626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Bergfink",
+      "species_en": "Brambling",
+      "icon": "Bergfink.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Bergfinken"
+      ],
+      "phonetics": [
+        "174364",
+        "1743646"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Berghänfling",
+      "species_en": "Twite",
+      "icon": "Berghänfling.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Berghänflinge"
+      ],
+      "phonetics": [
+        "17463564"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Bergpieper",
+      "species_en": "Water Pipit",
+      "icon": "Bergpieper.png",
+      "status": "Wintergast",
+      "season": "10-4",
+      "aliases": [],
+      "phonetics": [
+        "17417"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Beutelmeise",
+      "species_en": "Eurasian Penduline-Tit",
+      "icon": "Beutelmeise.png",
+      "status": "Zugvogel",
+      "season": "4-10",
+      "aliases": [
+        "Beutelmeisen"
+      ],
+      "phonetics": [
+        "12568",
+        "125686"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Bienenfresser",
+      "species_en": "European Bee-eater",
+      "icon": "Bienenfresser.png",
+      "status": "Zugvogel",
+      "season": "5-8",
+      "aliases": [
+        "Bienenfressern"
+      ],
+      "phonetics": [
+        "163787",
+        "1637876"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Bindenkreuzschnabel",
+      "species_en": "",
+      "icon": "Bindenkreuzschnabel.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Bindenkreuzschnäbel"
+      ],
+      "phonetics": [
+        "1626478615"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Birkenzeisig",
+      "species_en": "",
+      "icon": "Birkenzeisig.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Birkenzeisige"
+      ],
+      "phonetics": [
+        "174684"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Blassspötter",
+      "species_en": "Eastern Olivaceous Warbler",
+      "icon": "Blassspötter.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "158127"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Blauelster",
+      "species_en": "",
+      "icon": "Blauelster.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Blauelstern"
+      ],
+      "phonetics": [
+        "15827",
+        "158276"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Blaukehlchen",
+      "species_en": "Bluethroat",
+      "icon": "Blaukehlchen.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Blaukelchen"
+      ],
+      "phonetics": [
+        "154546"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Blaumeise",
+      "species_en": "Eurasian Blue Tit",
+      "icon": "Blaumeise.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Blaumeisen",
+        "blaue Meise",
+        "blaue Meisen"
+      ],
+      "phonetics": [
+        "1568",
+        "15686"
+      ],
+      "common_rank": 2
+    },
+    {
+      "species_de": "Blauracke",
+      "species_en": "European Roller",
+      "icon": "Blauracke.png",
+      "status": "Zugvogel",
+      "season": "5-9",
+      "aliases": [],
+      "phonetics": [
+        "1574"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Blaustirnamazone",
+      "species_en": "",
+      "icon": "Blaustirnamazone.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Blaustirnamazonen"
+      ],
+      "phonetics": [
+        "15827686"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Bluthänfling",
+      "species_en": "Eurasian Linnet",
+      "icon": "Bluthänfling.png",
+      "status": "Teilzieher",
+      "season": "3-10",
+      "aliases": [
+        "Bluthänflinge",
+        "Hänfling"
+      ],
+      "phonetics": [
+        "063564",
+        "15263564"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Blutspecht",
+      "species_en": "Syrian Woodpecker",
+      "icon": "Blutspecht.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Blutspechte"
+      ],
+      "phonetics": [
+        "158142",
+        "158148"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Blässgans",
+      "species_en": "Greater White-fronted Goose",
+      "icon": "Blässgans.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Blässgänse",
+        "Blessgans",
+        "Blessgänse"
+      ],
+      "phonetics": [
+        "158468"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Blässhuhn",
+      "species_en": "Eurasian Coot",
+      "icon": "Blässhuhn.png",
+      "status": "Teilzieher",
+      "season": "3-10",
+      "aliases": [
+        "Blässhühner",
+        "Blesshuhn",
+        "Blesshühner",
+        "Blässralle",
+        "Blässrallen",
+        "Blessralle"
+      ],
+      "phonetics": [
+        "1586",
+        "15867",
+        "15875",
+        "158756"
+      ],
+      "common_rank": 14
+    },
+    {
+      "species_de": "Brachpieper",
+      "species_en": "Tawny Pipit",
+      "icon": "Brachpieper.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "17417"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Brachvogel",
+      "species_en": "Eurasian Curlew",
+      "icon": "Brachvogel.png",
+      "status": "Zugvogel",
+      "season": "3-10",
+      "aliases": [
+        "Brachvögel",
+        "Großer Brachvogel"
+      ],
+      "phonetics": [
+        "174345",
+        "4787174345"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Brandgans",
+      "species_en": "Common Shelduck",
+      "icon": "Brandgans.png",
+      "status": "Teilzieher",
+      "season": "2-11",
+      "aliases": [
+        "Brandgänse"
+      ],
+      "phonetics": [
+        "1762468"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Brandseeschwalbe",
+      "species_en": "Sandwich Tern",
+      "icon": "Brandseeschwalbe.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Brandseeschwalben"
+      ],
+      "phonetics": [
+        "1768351",
+        "17683516"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Braunkehlchen",
+      "species_en": "Whinchat",
+      "icon": "Braunkehlchen.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Braunkelchen"
+      ],
+      "phonetics": [
+        "1764546"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Brautente",
+      "species_en": "",
+      "icon": "Brautente.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Brautenten"
+      ],
+      "phonetics": [
+        "17262",
+        "172626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Bruchwasserläufer",
+      "species_en": "Wood Sandpiper",
+      "icon": "Bruchwasserläufer.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 7-9",
+      "aliases": [],
+      "phonetics": [
+        "174387537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Buchfink",
+      "species_en": "Common Chaffinch",
+      "icon": "Buchfink.png",
+      "status": "Teilzieher",
+      "season": "2-10",
+      "aliases": [
+        "Buchfinken",
+        "Fink",
+        "Finken"
+      ],
+      "phonetics": [
+        "14364",
+        "143646",
+        "364",
+        "3646"
+      ],
+      "common_rank": 4
+    },
+    {
+      "species_de": "Buntspecht",
+      "species_en": "Great Spotted Woodpecker",
+      "icon": "Buntspecht.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Buntspechte",
+        "Großer Buntspecht",
+        "Specht",
+        "Spechte"
+      ],
+      "phonetics": [
+        "168142",
+        "168148",
+        "4787168148",
+        "8142",
+        "8148"
+      ],
+      "common_rank": 21
+    },
+    {
+      "species_de": "Carolinakrickente",
+      "species_en": "",
+      "icon": "Carolinakrickente.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Carolinakrickenten"
+      ],
+      "phonetics": [
+        "475647462",
+        "4756474626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Dohle",
+      "species_en": "Eurasian Jackdaw",
+      "icon": "Dohle.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Dohlen",
+        "Dole",
+        "Dolen"
+      ],
+      "phonetics": [
+        "25",
+        "256"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Doppelschnepfe",
+      "species_en": "",
+      "icon": "Doppelschnepfe.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Doppelschnepfen"
+      ],
+      "phonetics": [
+        "2158613",
+        "21586136"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Dorngrasmücke",
+      "species_en": "Greater Whitethroat",
+      "icon": "Dorngrasmücke.png",
+      "status": "Zugvogel",
+      "season": "4-8",
+      "aliases": [
+        "Dorngrasmücken"
+      ],
+      "phonetics": [
+        "27647864",
+        "276478646"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Dreizehenmöwe",
+      "species_en": "Black-legged Kittiwake",
+      "icon": "Dreizehenmöwe.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Dreizehenmöwen"
+      ],
+      "phonetics": [
+        "27863",
+        "278636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Drosselrohrsänger",
+      "species_en": "Great Reed Warbler",
+      "icon": "Drosselrohrsänger.png",
+      "status": "Zugvogel",
+      "season": "5-8",
+      "aliases": [],
+      "phonetics": [
+        "278578647"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Dunkelwasserläufer",
+      "species_en": "Spotted Redshank",
+      "icon": "Dunkelwasserläufer.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [],
+      "phonetics": [
+        "2645387537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Eichelhäher",
+      "species_en": "Eurasian Jay",
+      "icon": "Eichelhäher.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Eichelhähern",
+        "Häher"
+      ],
+      "phonetics": [
+        "0457",
+        "04576",
+        "07"
+      ],
+      "common_rank": 33
+    },
+    {
+      "species_de": "Eiderente",
+      "species_en": "Common Eider",
+      "icon": "Eiderente.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Eiderenten"
+      ],
+      "phonetics": [
+        "02762",
+        "027626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Eisente",
+      "species_en": "Long-tailed Duck",
+      "icon": "Eisente.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Eisenten"
+      ],
+      "phonetics": [
+        "0862",
+        "08626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Eissturmvogel",
+      "species_en": "Northern Fulmar",
+      "icon": "Eissturmvogel.png",
+      "status": "Zugvogel",
+      "season": "4-8",
+      "aliases": [
+        "Eissturmvögel"
+      ],
+      "phonetics": [
+        "08276345"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Eistaucher",
+      "species_en": "Common Loon",
+      "icon": "Eistaucher.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [],
+      "phonetics": [
+        "08247"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Eisvogel",
+      "species_en": "Common Kingfisher",
+      "icon": "Eisvogel.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Eisvögel",
+        "Eisvoegel"
+      ],
+      "phonetics": [
+        "08345"
+      ],
+      "common_rank": 37
+    },
+    {
+      "species_de": "Elster",
+      "species_en": "Eurasian Magpie",
+      "icon": "Elster.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Elstern"
+      ],
+      "phonetics": [
+        "05827",
+        "058276"
+      ],
+      "common_rank": 8
+    },
+    {
+      "species_de": "Erlenzeisig",
+      "species_en": "Eurasian Siskin",
+      "icon": "Erlenzeisig.png",
+      "status": "Teilzieher",
+      "season": "3-10",
+      "aliases": [
+        "Erlenzeisige",
+        "Zeisig",
+        "Zeisige"
+      ],
+      "phonetics": [
+        "075684",
+        "84"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Falkenraubmöwe",
+      "species_en": "Long-tailed Jaeger",
+      "icon": "Falkenraubmöwe.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [
+        "Falkenraubmöwen"
+      ],
+      "phonetics": [
+        "35467163",
+        "354671636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Feldlerche",
+      "species_en": "Eurasian Skylark",
+      "icon": "Feldlerche.png",
+      "status": "Teilzieher",
+      "season": "2-11",
+      "aliases": [
+        "Feldlerchen",
+        "Lerche",
+        "Lerchen"
+      ],
+      "phonetics": [
+        "352574",
+        "3525746",
+        "574",
+        "5746"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Feldschwirl",
+      "species_en": "Common Grasshopper-Warbler",
+      "icon": "Feldschwirl.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "358375"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Feldsperling",
+      "species_en": "Eurasian Tree Sparrow",
+      "icon": "Feldsperling.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Feldsperlinge",
+        "Feldspatz",
+        "Feldspatzen"
+      ],
+      "phonetics": [
+        "35817564",
+        "35818",
+        "358186"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Felsenschwalbe",
+      "species_en": "Eurasian Crag-Martin",
+      "icon": "Felsenschwalbe.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Felsenschwalben"
+      ],
+      "phonetics": [
+        "35868351",
+        "358683516"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Felsentaube",
+      "species_en": "Rock Pigeon",
+      "icon": "Felsentaube.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Felsentauben"
+      ],
+      "phonetics": [
+        "358621",
+        "3586216"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Fichtenkreuzschnabel",
+      "species_en": "Red Crossbill",
+      "icon": "Fichtenkreuzschnabel.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Fichtenkreuzschnäbel",
+        "Kreuzschnabel",
+        "Kreuzschnäbel"
+      ],
+      "phonetics": [
+        "3426478615",
+        "478615"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Fischadler",
+      "species_en": "Osprey",
+      "icon": "Fischadler.png",
+      "status": "Zugvogel",
+      "season": "3-9",
+      "aliases": [
+        "Fischadlern"
+      ],
+      "phonetics": [
+        "38257",
+        "382576"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Fitis",
+      "species_en": "Willow Warbler",
+      "icon": "Fitis.png",
+      "status": "Zugvogel",
+      "season": "3-9",
+      "aliases": [
+        "Fitisse",
+        "Fitness",
+        "Fittis",
+        "Vitis",
+        "Fitislaubsänger"
+      ],
+      "phonetics": [
+        "3268",
+        "328",
+        "328518647"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Flussregenpfeifer",
+      "species_en": "Little Ringed Plover",
+      "icon": "Flussregenpfeifer.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "358746137"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Flussseeschwalbe",
+      "species_en": "Common Tern",
+      "icon": "Flussseeschwalbe.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Flussseeschwalben"
+      ],
+      "phonetics": [
+        "358351",
+        "3583516"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Flussuferläufer",
+      "species_en": "Common Sandpiper",
+      "icon": "Flussuferläufer.png",
+      "status": "Zugvogel",
+      "season": "4-10",
+      "aliases": [],
+      "phonetics": [
+        "35837537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Gans",
+      "species_en": "",
+      "icon": "Gans.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Gänse",
+        "Wildgans",
+        "Wildgänse"
+      ],
+      "phonetics": [
+        "352468",
+        "468"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Gartenbaumläufer",
+      "species_en": "Short-toed Treecreeper",
+      "icon": "Gartenbaumläufer.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "472616537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Gartengrasmücke",
+      "species_en": "Garden Warbler",
+      "icon": "Gartengrasmücke.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Gartengrasmücken"
+      ],
+      "phonetics": [
+        "472647864",
+        "4726478646"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Gartenrotschwanz",
+      "species_en": "Common Redstart",
+      "icon": "Gartenrotschwanz.png",
+      "status": "Zugvogel",
+      "season": "4-10",
+      "aliases": [
+        "Gartenrotschwänze"
+      ],
+      "phonetics": [
+        "472678368"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Gebirgsstelze",
+      "species_en": "Gray Wagtail",
+      "icon": "Gebirgsstelze.png",
+      "status": "Teilzieher",
+      "season": "3-9",
+      "aliases": [
+        "Gebirgsstelzen"
+      ],
+      "phonetics": [
+        "41748258",
+        "417482586"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Gelbbrauen-Laubsänger",
+      "species_en": "Yellow-browed Warbler",
+      "icon": "Gelbbrauen-Laubsänger.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [
+        "Gelbbrauen Laubsänger",
+        "Gelbbrauenlaubsänger"
+      ],
+      "phonetics": [
+        "45176518647"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Gelbspötter",
+      "species_en": "Icterine Warbler",
+      "icon": "Gelbspötter.png",
+      "status": "Zugvogel",
+      "season": "5-8",
+      "aliases": [],
+      "phonetics": [
+        "4518127"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Gimpel",
+      "species_en": "Eurasian Bullfinch",
+      "icon": "Gimpel.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Gimpeln",
+        "Dompfaff",
+        "Dompfaffe",
+        "Dompfaffen"
+      ],
+      "phonetics": [
+        "2613",
+        "26136",
+        "4615",
+        "46156"
+      ],
+      "common_rank": 32
+    },
+    {
+      "species_de": "Girlitz",
+      "species_en": "European Serin",
+      "icon": "Girlitz.png",
+      "status": "Teilzieher",
+      "season": "3-10",
+      "aliases": [
+        "Girlitze"
+      ],
+      "phonetics": [
+        "4758"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Goldammer",
+      "species_en": "Yellowhammer",
+      "icon": "Goldammer.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Goldammern"
+      ],
+      "phonetics": [
+        "45267",
+        "452676"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Goldregenpfeifer",
+      "species_en": "European Golden-Plover",
+      "icon": "Goldregenpfeifer.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "452746137"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Grauammer",
+      "species_en": "Corn Bunting",
+      "icon": "Grauammer.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Grauammern"
+      ],
+      "phonetics": [
+        "4767",
+        "47676"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Graugans",
+      "species_en": "Graylag Goose",
+      "icon": "Graugans.png",
+      "status": "Teilzieher",
+      "season": "2-11",
+      "aliases": [
+        "Graugänse",
+        "graue Gans",
+        "graue Gänse"
+      ],
+      "phonetics": [
+        "47468"
+      ],
+      "common_rank": 11
+    },
+    {
+      "species_de": "Graureiher",
+      "species_en": "Gray Heron",
+      "icon": "Graureiher.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Fischreiher",
+        "Reiher",
+        "grauer Reiher",
+        "graue Reiher"
+      ],
+      "phonetics": [
+        "387",
+        "47",
+        "7"
+      ],
+      "common_rank": 15
+    },
+    {
+      "species_de": "Grauschnäpper",
+      "species_en": "Spotted Flycatcher",
+      "icon": "Grauschnäpper.png",
+      "status": "Zugvogel",
+      "season": "5-9",
+      "aliases": [],
+      "phonetics": [
+        "478617"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Grauspecht",
+      "species_en": "Gray-headed Woodpecker",
+      "icon": "Grauspecht.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Grauspechte"
+      ],
+      "phonetics": [
+        "478142",
+        "478148"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Großtrappe",
+      "species_en": "",
+      "icon": "Großtrappe.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Großtrappen"
+      ],
+      "phonetics": [
+        "478271",
+        "4782716"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Grünfink",
+      "species_en": "European Greenfinch",
+      "icon": "Grünfink.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Grünfinken",
+        "Grünling",
+        "Grünlinge"
+      ],
+      "phonetics": [
+        "476364",
+        "4763646",
+        "476564"
+      ],
+      "common_rank": 30
+    },
+    {
+      "species_de": "Grünschenkel",
+      "species_en": "Common Greenshank",
+      "icon": "Grünschenkel.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-9",
+      "aliases": [],
+      "phonetics": [
+        "4768645"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Grünspecht",
+      "species_en": "Eurasian Green Woodpecker",
+      "icon": "Grünspecht.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Grünspechte",
+        "grüner Specht"
+      ],
+      "phonetics": [
+        "47678148",
+        "4768142",
+        "4768148"
+      ],
+      "common_rank": 22
+    },
+    {
+      "species_de": "Gänsesäger",
+      "species_en": "Common Merganser",
+      "icon": "Gänsesäger.png",
+      "status": "Wintergast",
+      "season": "10-2",
+      "aliases": [
+        "Gänseseger"
+      ],
+      "phonetics": [
+        "46847"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Habicht",
+      "species_en": "Northern Goshawk",
+      "icon": "Habicht.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Habichte"
+      ],
+      "phonetics": [
+        "0142",
+        "0148"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Habichtskauz",
+      "species_en": "Ural Owl",
+      "icon": "Habichtskauz.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Habichtskäuze"
+      ],
+      "phonetics": [
+        "014848"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Halsbandschnäpper",
+      "species_en": "",
+      "icon": "Halsbandschnäpper.png",
+      "status": "",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "058168617"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Halsbandsittich",
+      "species_en": "Rose-ringed Parakeet",
+      "icon": "Halsbandsittich.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Halsbandsittiche",
+        "grüner Sittich",
+        "grüne Sittiche",
+        "Sittich",
+        "Sittiche"
+      ],
+      "phonetics": [
+        "05816824",
+        "4767824",
+        "476824",
+        "824"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Haubenlerche",
+      "species_en": "Crested Lark",
+      "icon": "Haubenlerche.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Haubenlerchen"
+      ],
+      "phonetics": [
+        "016574",
+        "0165746"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Haubenmeise",
+      "species_en": "Crested Tit",
+      "icon": "Haubenmeise.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Haubenmeisen"
+      ],
+      "phonetics": [
+        "0168",
+        "01686"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Haubentaucher",
+      "species_en": "Great Crested Grebe",
+      "icon": "Haubentaucher.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Haubentauchern"
+      ],
+      "phonetics": [
+        "016247",
+        "0162476"
+      ],
+      "common_rank": 16
+    },
+    {
+      "species_de": "Hausrotschwanz",
+      "species_en": "Black Redstart",
+      "icon": "Hausrotschwanz.png",
+      "status": "Teilzieher",
+      "season": "3-11",
+      "aliases": [
+        "Hausrotschwänze",
+        "Rotschwanz",
+        "Rotschwänzchen"
+      ],
+      "phonetics": [
+        "0878368",
+        "78368",
+        "783686"
+      ],
+      "common_rank": 29
+    },
+    {
+      "species_de": "Haussperling",
+      "species_en": "House Sparrow",
+      "icon": "Haussperling.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Haussperlinge",
+        "Spatz",
+        "Spatzen",
+        "Hausspatz",
+        "Hausspatzen",
+        "Sperling",
+        "Sperlinge"
+      ],
+      "phonetics": [
+        "0817564",
+        "0818",
+        "08186",
+        "817564",
+        "818",
+        "8186"
+      ],
+      "common_rank": 5
+    },
+    {
+      "species_de": "Heckenbraunelle",
+      "species_en": "Dunnock",
+      "icon": "Heckenbraunelle.png",
+      "status": "Teilzieher",
+      "season": "4-10",
+      "aliases": [
+        "Heckenbraunellen",
+        "Braunelle",
+        "Braunellen"
+      ],
+      "phonetics": [
+        "0461765",
+        "04617656",
+        "1765",
+        "17656"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Heidelerche",
+      "species_en": "Wood Lark",
+      "icon": "Heidelerche.png",
+      "status": "Zugvogel",
+      "season": "2-9",
+      "aliases": [
+        "Heidelerchen"
+      ],
+      "phonetics": [
+        "02574",
+        "025746"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Heringsmöwe",
+      "species_en": "Lesser Black-backed Gull",
+      "icon": "Heringsmöwe.png",
+      "status": "Teilzieher",
+      "season": "3-11",
+      "aliases": [
+        "Heringsmöwen"
+      ],
+      "phonetics": [
+        "0764863",
+        "07648636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Hohltaube",
+      "species_en": "Stock Dove",
+      "icon": "Hohltaube.png",
+      "status": "Zugvogel",
+      "season": "3-10",
+      "aliases": [
+        "Hohltauben"
+      ],
+      "phonetics": [
+        "0521",
+        "05216"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Höckerschwan",
+      "species_en": "Mute Swan",
+      "icon": "Höckerschwan.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Höckerschwäne",
+        "Schwan",
+        "Schwäne",
+        "weißer Schwan",
+        "weiße Schwäne"
+      ],
+      "phonetics": [
+        "047836",
+        "3836",
+        "387836",
+        "836"
+      ],
+      "common_rank": 19
+    },
+    {
+      "species_de": "Jagdfasan",
+      "species_en": "Ring-necked Pheasant",
+      "icon": "Jagdfasan.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Jagdfasane",
+        "Jagdfasanen",
+        "Fasan",
+        "Fasane",
+        "Fasanen"
+      ],
+      "phonetics": [
+        "042386",
+        "386"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kampfläufer",
+      "species_en": "Ruff",
+      "icon": "Kampfläufer.png",
+      "status": "Durchzieher",
+      "season": "3-5 - 7-9",
+      "aliases": [],
+      "phonetics": [
+        "4613537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kanadagans",
+      "species_en": "Canada Goose",
+      "icon": "Kanadagans.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Kanadagänse",
+        "Kanada Gans",
+        "Kanada Gänse"
+      ],
+      "phonetics": [
+        "462468"
+      ],
+      "common_rank": 12
+    },
+    {
+      "species_de": "Kappenammer",
+      "species_en": "Black-headed Bunting",
+      "icon": "Kappenammer.png",
+      "status": "Zugvogel",
+      "season": "5-9",
+      "aliases": [
+        "Kappenammern"
+      ],
+      "phonetics": [
+        "4167",
+        "41676"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kaptäubchen",
+      "species_en": "Namaqua Dove",
+      "icon": "Kaptäubchen.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "412146"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Karmingimpel",
+      "species_en": "Common Rosefinch",
+      "icon": "Karmingimpel.png",
+      "status": "Zugvogel",
+      "season": "5-8",
+      "aliases": [],
+      "phonetics": [
+        "4764615"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kernbeißer",
+      "species_en": "Hawfinch",
+      "icon": "Kernbeißer.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Kernbeisser",
+        "Kernbeißern"
+      ],
+      "phonetics": [
+        "476187",
+        "4761876"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kiebitz",
+      "species_en": "Northern Lapwing",
+      "icon": "Kiebitz.png",
+      "status": "Teilzieher",
+      "season": "3-9",
+      "aliases": [
+        "Kiebitze",
+        "Kibitz",
+        "Kibitze"
+      ],
+      "phonetics": [
+        "418"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kiebitzregenpfeifer",
+      "species_en": "Black-bellied Plover",
+      "icon": "Kiebitzregenpfeifer.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-11",
+      "aliases": [],
+      "phonetics": [
+        "418746137"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kiefernkreuzschnabel",
+      "species_en": "Parrot Crossbill",
+      "icon": "Kiefernkreuzschnabel.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Kiefernkreuzschnäbel"
+      ],
+      "phonetics": [
+        "4376478615"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Klappergrasmücke",
+      "species_en": "Lesser Whitethroat",
+      "icon": "Klappergrasmücke.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Klappergrasmücken"
+      ],
+      "phonetics": [
+        "451747864",
+        "4517478646"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kleiber",
+      "species_en": "Eurasian Nuthatch",
+      "icon": "Kleiber.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Kleider",
+        "Klaiber",
+        "Klauber",
+        "Bleiber",
+        "Spechtmeise",
+        "Spechtmeisen"
+      ],
+      "phonetics": [
+        "1517",
+        "4517",
+        "4527",
+        "814268",
+        "8142686"
+      ],
+      "common_rank": 20
+    },
+    {
+      "species_de": "Kleinspecht",
+      "species_en": "Lesser Spotted Woodpecker",
+      "icon": "Kleinspecht.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Kleinspechte"
+      ],
+      "phonetics": [
+        "4568142",
+        "4568148"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kleinsumpfhuhn",
+      "species_en": "Little Crake",
+      "icon": "Kleinsumpfhuhn.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Kleinsumpfhühner"
+      ],
+      "phonetics": [
+        "45686136",
+        "456861367"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Knutt",
+      "species_en": "Red Knot",
+      "icon": "Knutt.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [],
+      "phonetics": [
+        "4628"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Knäkente",
+      "species_en": "Garganey",
+      "icon": "Knäkente.png",
+      "status": "Zugvogel",
+      "season": "3-9",
+      "aliases": [
+        "Knäkenten",
+        "Kneckente"
+      ],
+      "phonetics": [
+        "46462",
+        "464626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kohlmeise",
+      "species_en": "Great Tit",
+      "icon": "Kohlmeise.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Kohlmeisen"
+      ],
+      "phonetics": [
+        "4568",
+        "45686"
+      ],
+      "common_rank": 1
+    },
+    {
+      "species_de": "Kolbenente",
+      "species_en": "Red-crested Pochard",
+      "icon": "Kolbenente.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Kolbenenten"
+      ],
+      "phonetics": [
+        "45162",
+        "451626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kolkrabe",
+      "species_en": "Common Raven",
+      "icon": "Kolkrabe.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Kolkraben",
+        "Rabe",
+        "Raben"
+      ],
+      "phonetics": [
+        "45471",
+        "454716",
+        "71",
+        "716"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kormoran",
+      "species_en": "Great Cormorant",
+      "icon": "Kormoran.png",
+      "status": "Teilzieher",
+      "season": "2-10",
+      "aliases": [
+        "Kormorane",
+        "Kormoranen",
+        "Cormoran",
+        "Cormorane"
+      ],
+      "phonetics": [
+        "47676"
+      ],
+      "common_rank": 17
+    },
+    {
+      "species_de": "Kornweihe",
+      "species_en": "Hen Harrier",
+      "icon": "Kornweihe.png",
+      "status": "Wintergast",
+      "season": "9-4",
+      "aliases": [
+        "Kornweihen"
+      ],
+      "phonetics": [
+        "4763",
+        "47636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kranich",
+      "species_en": "Common Crane",
+      "icon": "Kranich.png",
+      "status": "Zugvogel",
+      "season": "3-11",
+      "aliases": [
+        "Kraniche",
+        "Kranichen"
+      ],
+      "phonetics": [
+        "4764",
+        "47646"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Krickente",
+      "species_en": "Green-winged Teal",
+      "icon": "Krickente.png",
+      "status": "Wintergast",
+      "season": "9-4",
+      "aliases": [
+        "Krickenten",
+        "Kriggente"
+      ],
+      "phonetics": [
+        "47462",
+        "474626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kuckuck",
+      "species_en": "Common Cuckoo",
+      "icon": "Kuckuck.png",
+      "status": "Zugvogel",
+      "season": "4-7",
+      "aliases": [
+        "Kuckucke"
+      ],
+      "phonetics": [
+        "4"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kuhreiher",
+      "species_en": "Cattle Egret",
+      "icon": "Kuhreiher.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "47"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Kurzschnabelgans",
+      "species_en": "Pink-footed Goose",
+      "icon": "Kurzschnabelgans.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Kurzschnabelgänse"
+      ],
+      "phonetics": [
+        "478615468"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Küstenseeschwalbe",
+      "species_en": "Arctic Tern",
+      "icon": "Küstenseeschwalbe.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Küstenseeschwalben"
+      ],
+      "phonetics": [
+        "48268351",
+        "482683516"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Lachmöwe",
+      "species_en": "Black-headed Gull",
+      "icon": "Lachmöwe.png",
+      "status": "Teilzieher",
+      "season": "2-11",
+      "aliases": [
+        "Lachmöwen"
+      ],
+      "phonetics": [
+        "5463",
+        "54636"
+      ],
+      "common_rank": 18
+    },
+    {
+      "species_de": "Langschnabelpieper",
+      "species_en": "Long-billed Pipit",
+      "icon": "Langschnabelpieper.png",
+      "status": "Teilzieher",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "564861517"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Löffelente",
+      "species_en": "Northern Shoveler",
+      "icon": "Löffelente.png",
+      "status": "Zugvogel",
+      "season": "3-8",
+      "aliases": [
+        "Löffelenten"
+      ],
+      "phonetics": [
+        "53562",
+        "535626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Löffler",
+      "species_en": "Eurasian Spoonbill",
+      "icon": "Löffler.png",
+      "status": "Zugvogel",
+      "season": "3-10",
+      "aliases": [],
+      "phonetics": [
+        "5357"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Mandarinente",
+      "species_en": "Mandarin Duck",
+      "icon": "Mandarinente.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Mandarinenten",
+        "Mandarin Ente"
+      ],
+      "phonetics": [
+        "62762",
+        "627626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Mantelmöwe",
+      "species_en": "Great Black-backed Gull",
+      "icon": "Mantelmöwe.png",
+      "status": "Wintergast",
+      "season": "8-2",
+      "aliases": [
+        "Mantelmöwen"
+      ],
+      "phonetics": [
+        "62563",
+        "625636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Mauersegler",
+      "species_en": "Common Swift",
+      "icon": "Mauersegler.png",
+      "status": "Zugvogel",
+      "season": "5-8",
+      "aliases": [
+        "Mauerseglern"
+      ],
+      "phonetics": [
+        "678457",
+        "6784576"
+      ],
+      "common_rank": 38
+    },
+    {
+      "species_de": "Mehlschwalbe",
+      "species_en": "Common House-Martin",
+      "icon": "Mehlschwalbe.png",
+      "status": "Zugvogel",
+      "season": "4-8",
+      "aliases": [
+        "Mehlschwalben"
+      ],
+      "phonetics": [
+        "658351",
+        "6583516"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Merlin",
+      "species_en": "Merlin",
+      "icon": "Merlin.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Merline"
+      ],
+      "phonetics": [
+        "6756"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Misteldrossel",
+      "species_en": "Mistle Thrush",
+      "icon": "Misteldrossel.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Misteldrosseln"
+      ],
+      "phonetics": [
+        "68252785",
+        "682527856"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Mittelmeermöwe",
+      "species_en": "Yellow-legged Gull",
+      "icon": "Mittelmeermöwe.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Mittelmeermöwen"
+      ],
+      "phonetics": [
+        "6256763",
+        "62567636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Mittelspecht",
+      "species_en": "Middle Spotted Woodpecker",
+      "icon": "Mittelspecht.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Mittelspechte"
+      ],
+      "phonetics": [
+        "6258142",
+        "6258148"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Mittelsäger",
+      "species_en": "Red-breasted Merganser",
+      "icon": "Mittelsäger.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Mittelseger"
+      ],
+      "phonetics": [
+        "625847"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Moorente",
+      "species_en": "",
+      "icon": "Moorente.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Moorenten"
+      ],
+      "phonetics": [
+        "6762",
+        "67626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Mornellregenpfeifer",
+      "species_en": "Eurasian Dotterel",
+      "icon": "Mornellregenpfeifer.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [],
+      "phonetics": [
+        "6765746137"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Moschusente",
+      "species_en": "",
+      "icon": "Moschusente.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Moschusenten"
+      ],
+      "phonetics": [
+        "6862",
+        "68626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Mäusebussard",
+      "species_en": "Common Buzzard",
+      "icon": "Mäusebussard.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Mäusebussarde",
+        "Bussard",
+        "Bussarde"
+      ],
+      "phonetics": [
+        "1872",
+        "1878",
+        "681872",
+        "681878"
+      ],
+      "common_rank": 34
+    },
+    {
+      "species_de": "Mönchsgrasmücke",
+      "species_en": "Eurasian Blackcap",
+      "icon": "Mönchsgrasmücke.png",
+      "status": "Teilzieher",
+      "season": "3-11",
+      "aliases": [
+        "Mönchsgrasmücken",
+        "Grasmücke",
+        "Grasmücken"
+      ],
+      "phonetics": [
+        "47864",
+        "478646",
+        "64847864",
+        "648478646"
+      ],
+      "common_rank": 26
+    },
+    {
+      "species_de": "Mönchssittich",
+      "species_en": "",
+      "icon": "Mönchssittich.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Mönchssittiche"
+      ],
+      "phonetics": [
+        "64824"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Möwe",
+      "species_en": "",
+      "icon": "Möwe.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Möwen",
+        "Moewe",
+        "Moewen"
+      ],
+      "phonetics": [
+        "63",
+        "636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Nachtigall",
+      "species_en": "Common Nightingale",
+      "icon": "Nachtigall.png",
+      "status": "Zugvogel",
+      "season": "5-8",
+      "aliases": [
+        "Nachtigallen"
+      ],
+      "phonetics": [
+        "64245",
+        "642456"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Nachtreiher",
+      "species_en": "Black-crowned Night-Heron",
+      "icon": "Nachtreiher.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "6427"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Nachtschwalbe",
+      "species_en": "Eurasian Nightjar",
+      "icon": "Nachtschwalbe.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Nachtschwalben"
+      ],
+      "phonetics": [
+        "648351",
+        "6483516"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Nebelkrähe",
+      "species_en": "Hooded Crow",
+      "icon": "Nebelkrähe.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Nebelkrähen"
+      ],
+      "phonetics": [
+        "61547",
+        "615476"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Neuntöter",
+      "species_en": "Red-backed Shrike",
+      "icon": "Neuntöter.png",
+      "status": "Zugvogel",
+      "season": "3-9",
+      "aliases": [
+        "Neuntötern"
+      ],
+      "phonetics": [
+        "627",
+        "6276"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Nilgans",
+      "species_en": "Egyptian Goose",
+      "icon": "Nilgans.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Nilgänse",
+        "Nil Gans",
+        "Nil Gänse"
+      ],
+      "phonetics": [
+        "65468"
+      ],
+      "common_rank": 13
+    },
+    {
+      "species_de": "Odinshühnchen",
+      "species_en": "",
+      "icon": "Odinshühnchen.png",
+      "status": "",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "0268646"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Ohrenlerche",
+      "species_en": "Horned Lark",
+      "icon": "Ohrenlerche.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 9-11",
+      "aliases": [
+        "Ohrenlerchen"
+      ],
+      "phonetics": [
+        "076574",
+        "0765746"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Ohrentaucher",
+      "species_en": "Horned Grebe",
+      "icon": "Ohrentaucher.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [],
+      "phonetics": [
+        "076247"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Orpheusspötter",
+      "species_en": "Melodious Warbler",
+      "icon": "Orpheusspötter.png",
+      "status": "Zugvogel",
+      "season": "5-9",
+      "aliases": [],
+      "phonetics": [
+        "0738127"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Ortolan",
+      "species_en": "Ortolan Bunting",
+      "icon": "Ortolan.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "07256"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Papagei",
+      "species_en": "",
+      "icon": "Papagei.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Papageien"
+      ],
+      "phonetics": [
+        "14",
+        "146"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Papageitaucher",
+      "species_en": "Atlantic Puffin",
+      "icon": "Papageitaucher.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [],
+      "phonetics": [
+        "14247"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Pfeifente",
+      "species_en": "Eurasian Wigeon",
+      "icon": "Pfeifente.png",
+      "status": "Wintergast",
+      "season": "9-4",
+      "aliases": [
+        "Pfeifenten"
+      ],
+      "phonetics": [
+        "1362",
+        "13626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Pfuhlschnepfe",
+      "species_en": "Bar-tailed Godwit",
+      "icon": "Pfuhlschnepfe.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Pfuhlschnepfen"
+      ],
+      "phonetics": [
+        "1358613",
+        "13586136"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Pharaonenibis",
+      "species_en": "",
+      "icon": "Pharaonenibis.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Pharaonenibisse"
+      ],
+      "phonetics": [
+        "37618"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Pirol",
+      "species_en": "Eurasian Golden Oriole",
+      "icon": "Pirol.png",
+      "status": "Zugvogel",
+      "season": "5-8",
+      "aliases": [
+        "Pirole"
+      ],
+      "phonetics": [
+        "175"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Prachttaucher",
+      "species_en": "Arctic Loon",
+      "icon": "Prachttaucher.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [],
+      "phonetics": [
+        "174247"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Purpurreiher",
+      "species_en": "Purple Heron",
+      "icon": "Purpurreiher.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "1717"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rabenkrähe",
+      "species_en": "Carrion Crow",
+      "icon": "Rabenkrähe.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Rabenkrähen",
+        "Krähe",
+        "Krähen",
+        "schwarze Krähe"
+      ],
+      "phonetics": [
+        "47",
+        "476",
+        "71647",
+        "716476",
+        "837847"
+      ],
+      "common_rank": 7
+    },
+    {
+      "species_de": "Raubseeschwalbe",
+      "species_en": "Caspian Tern",
+      "icon": "Raubseeschwalbe.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [
+        "Raubseeschwalben"
+      ],
+      "phonetics": [
+        "718351",
+        "7183516"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Raubwürger",
+      "species_en": "Great Gray Shrike",
+      "icon": "Raubwürger.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Raubwürgern"
+      ],
+      "phonetics": [
+        "713747",
+        "7137476"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rauchschwalbe",
+      "species_en": "Barn Swallow",
+      "icon": "Rauchschwalbe.png",
+      "status": "Zugvogel",
+      "season": "4-10",
+      "aliases": [
+        "Rauchschwalben",
+        "Schwalbe",
+        "Schwalben"
+      ],
+      "phonetics": [
+        "748351",
+        "7483516",
+        "8351",
+        "83516"
+      ],
+      "common_rank": 39
+    },
+    {
+      "species_de": "Raufußbussard",
+      "species_en": "Rough-legged Hawk",
+      "icon": "Raufußbussard.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Raufußbussarde"
+      ],
+      "phonetics": [
+        "7381872",
+        "7381878"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Raufußkauz",
+      "species_en": "Boreal Owl",
+      "icon": "Raufußkauz.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Raufußkäuze"
+      ],
+      "phonetics": [
+        "73848"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rebhuhn",
+      "species_en": "Gray Partridge",
+      "icon": "Rebhuhn.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Rebhühner"
+      ],
+      "phonetics": [
+        "716",
+        "7167"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Regenbrachvogel",
+      "species_en": "Whimbrel",
+      "icon": "Regenbrachvogel.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-9",
+      "aliases": [
+        "Regenbrachvögel"
+      ],
+      "phonetics": [
+        "746174345"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Reiherente",
+      "species_en": "Tufted Duck",
+      "icon": "Reiherente.png",
+      "status": "Teilzieher",
+      "season": "3-10",
+      "aliases": [
+        "Reiherenten",
+        "Reierente",
+        "Reierenten"
+      ],
+      "phonetics": [
+        "762",
+        "7626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Ringdrossel",
+      "species_en": "Ring Ouzel",
+      "icon": "Ringdrossel.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 9-10",
+      "aliases": [
+        "Ringdrosseln"
+      ],
+      "phonetics": [
+        "7642785",
+        "76427856"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Ringelgans",
+      "species_en": "Brant",
+      "icon": "Ringelgans.png",
+      "status": "Wintergast",
+      "season": "9-4",
+      "aliases": [
+        "Ringelgänse"
+      ],
+      "phonetics": [
+        "7645468"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Ringeltaube",
+      "species_en": "Common Wood-Pigeon",
+      "icon": "Ringeltaube.png",
+      "status": "Teilzieher",
+      "season": "2-10",
+      "aliases": [
+        "Ringeltauben",
+        "Wildtaube",
+        "Wildtauben"
+      ],
+      "phonetics": [
+        "3521",
+        "35216",
+        "764521",
+        "7645216"
+      ],
+      "common_rank": 6
+    },
+    {
+      "species_de": "Ringschnabelente",
+      "species_en": "",
+      "icon": "Ringschnabelente.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Ringschnabelenten"
+      ],
+      "phonetics": [
+        "764861562",
+        "7648615626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rohrammer",
+      "species_en": "Reed Bunting",
+      "icon": "Rohrammer.png",
+      "status": "Teilzieher",
+      "season": "3-10",
+      "aliases": [
+        "Rohrammern"
+      ],
+      "phonetics": [
+        "767",
+        "7676"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rohrdommel",
+      "species_en": "Great Bittern",
+      "icon": "Rohrdommel.png",
+      "status": "Teilzieher",
+      "season": "3-9",
+      "aliases": [],
+      "phonetics": [
+        "7265"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rohrschwirl",
+      "species_en": "Savi's Warbler",
+      "icon": "Rohrschwirl.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "78375"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rohrweihe",
+      "species_en": "Eurasian Marsh-Harrier",
+      "icon": "Rohrweihe.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Rohrweihen"
+      ],
+      "phonetics": [
+        "73",
+        "736"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rostgans",
+      "species_en": "Ruddy Shelduck",
+      "icon": "Rostgans.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Rostgänse"
+      ],
+      "phonetics": [
+        "782468"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rotdrossel",
+      "species_en": "Redwing",
+      "icon": "Rotdrossel.png",
+      "status": "Wintergast",
+      "season": "9-4",
+      "aliases": [
+        "Rotdrosseln"
+      ],
+      "phonetics": [
+        "72785",
+        "727856"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rotfußfalke",
+      "species_en": "",
+      "icon": "Rotfußfalke.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Rotfußfalken"
+      ],
+      "phonetics": [
+        "7238354",
+        "72383546"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rothalsgans",
+      "species_en": "",
+      "icon": "Rothalsgans.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Rothalsgänse"
+      ],
+      "phonetics": [
+        "7258468"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rothalstaucher",
+      "species_en": "Red-necked Grebe",
+      "icon": "Rothalstaucher.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "7258247"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rotkehlchen",
+      "species_en": "European Robin",
+      "icon": "Rotkehlchen.png",
+      "status": "Teilzieher",
+      "season": "3-10",
+      "aliases": [
+        "Rotkelchen",
+        "Rotkehlchens"
+      ],
+      "phonetics": [
+        "724546",
+        "7245468"
+      ],
+      "common_rank": 3
+    },
+    {
+      "species_de": "Rotkopfwürger",
+      "species_en": "",
+      "icon": "Rotkopfwürger.png",
+      "status": "",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "72413747"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rotmilan",
+      "species_en": "Red Kite",
+      "icon": "Rotmilan.png",
+      "status": "Teilzieher",
+      "season": "3-10",
+      "aliases": [
+        "Rotmilane",
+        "roter Milan",
+        "rote Milane",
+        "Gabelweihe",
+        "Königsweihe"
+      ],
+      "phonetics": [
+        "4153",
+        "46483",
+        "72656",
+        "727656"
+      ],
+      "common_rank": 36
+    },
+    {
+      "species_de": "Rotrückenwürger",
+      "species_en": "",
+      "icon": "Rotrückenwürger.png",
+      "status": "",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "727463747"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rotschenkel",
+      "species_en": "Common Redshank",
+      "icon": "Rotschenkel.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "78645"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rotschulterente",
+      "species_en": "",
+      "icon": "Rotschulterente.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Rotschulterenten"
+      ],
+      "phonetics": [
+        "7852762",
+        "78527626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Rötelschwalbe",
+      "species_en": "",
+      "icon": "Rötelschwalbe.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Rötelschwalben"
+      ],
+      "phonetics": [
+        "7258351",
+        "72583516"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Saatkrähe",
+      "species_en": "Rook",
+      "icon": "Saatkrähe.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Saatkrähen"
+      ],
+      "phonetics": [
+        "8247",
+        "82476"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Samtente",
+      "species_en": "Velvet Scoter",
+      "icon": "Samtente.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Samtenten"
+      ],
+      "phonetics": [
+        "86262",
+        "862626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Samtkopfgrasmücke",
+      "species_en": "",
+      "icon": "Samtkopfgrasmücke.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Samtkopfgrasmücken"
+      ],
+      "phonetics": [
+        "86241347864",
+        "862413478646"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sanderling",
+      "species_en": "Sanderling",
+      "icon": "Sanderling.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [],
+      "phonetics": [
+        "8627564"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sandregenpfeifer",
+      "species_en": "Common Ringed Plover",
+      "icon": "Sandregenpfeifer.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [],
+      "phonetics": [
+        "862746137"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schafstelze",
+      "species_en": "Western Yellow Wagtail",
+      "icon": "Schafstelze.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Schafstelzen",
+        "Wiesenschafstelze"
+      ],
+      "phonetics": [
+        "386838258",
+        "838258",
+        "8382586"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schellente",
+      "species_en": "Common Goldeneye",
+      "icon": "Schellente.png",
+      "status": "Wintergast",
+      "season": "10-4",
+      "aliases": [
+        "Schellenten"
+      ],
+      "phonetics": [
+        "8562",
+        "85626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schilfrohrsänger",
+      "species_en": "Sedge Warbler",
+      "icon": "Schilfrohrsänger.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "85378647"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schlagschwirl",
+      "species_en": "River Warbler",
+      "icon": "Schlagschwirl.png",
+      "status": "Zugvogel",
+      "season": "5-8",
+      "aliases": [],
+      "phonetics": [
+        "8548375"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schleiereule",
+      "species_en": "Barn Owl",
+      "icon": "Schleiereule.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Schleiereulen"
+      ],
+      "phonetics": [
+        "8575",
+        "85756"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schmarotzerraubmöwe",
+      "species_en": "Parasitic Jaeger",
+      "icon": "Schmarotzerraubmöwe.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [
+        "Schmarotzerraubmöwen"
+      ],
+      "phonetics": [
+        "86787163",
+        "867871636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schnatterente",
+      "species_en": "Gadwall",
+      "icon": "Schnatterente.png",
+      "status": "Teilzieher",
+      "season": "3-10",
+      "aliases": [
+        "Schnatterenten"
+      ],
+      "phonetics": [
+        "862762",
+        "8627626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schneeammer",
+      "species_en": "Snow Bunting",
+      "icon": "Schneeammer.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Schneeammern"
+      ],
+      "phonetics": [
+        "867",
+        "8676"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schreiadler",
+      "species_en": "",
+      "icon": "Schreiadler.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Schreiadlern"
+      ],
+      "phonetics": [
+        "87257",
+        "872576"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schwanzmeise",
+      "species_en": "Long-tailed Tit",
+      "icon": "Schwanzmeise.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Schwanzmeisen"
+      ],
+      "phonetics": [
+        "836868",
+        "8368686"
+      ],
+      "common_rank": 24
+    },
+    {
+      "species_de": "Schwarzhalstaucher",
+      "species_en": "Eared Grebe",
+      "icon": "Schwarzhalstaucher.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "837858247"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schwarzkehlchen",
+      "species_en": "European Stonechat",
+      "icon": "Schwarzkehlchen.png",
+      "status": "Teilzieher",
+      "season": "3-11",
+      "aliases": [
+        "Schwarzkelchen"
+      ],
+      "phonetics": [
+        "83784546"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schwarzkopfmöwe",
+      "species_en": "Mediterranean Gull",
+      "icon": "Schwarzkopfmöwe.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Schwarzkopfmöwen"
+      ],
+      "phonetics": [
+        "837841363",
+        "8378413636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schwarzmilan",
+      "species_en": "Black Kite",
+      "icon": "Schwarzmilan.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Schwarzmilane",
+        "schwarzer Milan"
+      ],
+      "phonetics": [
+        "8378656",
+        "83787656"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schwarzschwan",
+      "species_en": "Black Swan",
+      "icon": "Schwarzschwan.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Schwarzschwäne",
+        "schwarzer Schwan",
+        "schwarze Schwäne",
+        "Trauerschwan"
+      ],
+      "phonetics": [
+        "27836",
+        "837836",
+        "83787836"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schwarzspecht",
+      "species_en": "Black Woodpecker",
+      "icon": "Schwarzspecht.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Schwarzspechte",
+        "schwarzer Specht"
+      ],
+      "phonetics": [
+        "8378142",
+        "8378148",
+        "837878148"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Schwarzstorch",
+      "species_en": "Black Stork",
+      "icon": "Schwarzstorch.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Schwarzstörche",
+        "schwarzer Storch"
+      ],
+      "phonetics": [
+        "8378274",
+        "837878274"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Seeadler",
+      "species_en": "White-tailed Eagle",
+      "icon": "Seeadler.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Seeadlern"
+      ],
+      "phonetics": [
+        "8257",
+        "82576"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Seidenreiher",
+      "species_en": "Little Egret",
+      "icon": "Seidenreiher.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Kleiner Silberreiher"
+      ],
+      "phonetics": [
+        "45678517",
+        "8267"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Seidenschwanz",
+      "species_en": "Bohemian Waxwing",
+      "icon": "Seidenschwanz.png",
+      "status": "Wintergast",
+      "season": "11-3",
+      "aliases": [
+        "Seidenschwänze"
+      ],
+      "phonetics": [
+        "8268368"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Seidensänger",
+      "species_en": "Cetti's Warbler",
+      "icon": "Seidensänger.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "8268647"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sichelstrandläufer",
+      "species_en": "",
+      "icon": "Sichelstrandläufer.png",
+      "status": "",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "84582762537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sichler",
+      "species_en": "",
+      "icon": "Sichler.png",
+      "status": "",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "8457"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Silbermöwe",
+      "species_en": "Herring Gull",
+      "icon": "Silbermöwe.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Silbermöwen"
+      ],
+      "phonetics": [
+        "851763",
+        "8517636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Silberreiher",
+      "species_en": "Great Egret",
+      "icon": "Silberreiher.png",
+      "status": "Teilzieher",
+      "season": "4-10",
+      "aliases": [
+        "weißer Reiher",
+        "weiße Reiher",
+        "Großer Silberreiher"
+      ],
+      "phonetics": [
+        "387",
+        "47878517",
+        "8517"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Singdrossel",
+      "species_en": "Song Thrush",
+      "icon": "Singdrossel.png",
+      "status": "Teilzieher",
+      "season": "2-11",
+      "aliases": [
+        "Singdrosseln",
+        "Drossel",
+        "Drosseln"
+      ],
+      "phonetics": [
+        "2785",
+        "27856",
+        "8642785",
+        "86427856"
+      ],
+      "common_rank": 27
+    },
+    {
+      "species_de": "Singschwan",
+      "species_en": "Whooper Swan",
+      "icon": "Singschwan.png",
+      "status": "Wintergast",
+      "season": "9-3",
+      "aliases": [
+        "Singschwäne"
+      ],
+      "phonetics": [
+        "864836"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sommergoldhähnchen",
+      "species_en": "Common Firecrest",
+      "icon": "Sommergoldhähnchen.png",
+      "status": "Teilzieher",
+      "season": "3-10",
+      "aliases": [
+        "Sommer Goldhähnchen"
+      ],
+      "phonetics": [
+        "867452646"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sperber",
+      "species_en": "Eurasian Sparrowhawk",
+      "icon": "Sperber.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Sperbern"
+      ],
+      "phonetics": [
+        "81717",
+        "817176"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sperbergrasmücke",
+      "species_en": "Barred Warbler",
+      "icon": "Sperbergrasmücke.png",
+      "status": "Zugvogel",
+      "season": "5-8",
+      "aliases": [
+        "Sperbergrasmücken"
+      ],
+      "phonetics": [
+        "8171747864",
+        "81717478646"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sperlingskauz",
+      "species_en": "Eurasian Pygmy-Owl",
+      "icon": "Sperlingskauz.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Sperlingskäuze"
+      ],
+      "phonetics": [
+        "817564848"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Spießente",
+      "species_en": "Northern Pintail",
+      "icon": "Spießente.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Spießenten",
+        "Spiessente",
+        "Spiessenten"
+      ],
+      "phonetics": [
+        "81862",
+        "818626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sprosser",
+      "species_en": "Thrush Nightingale",
+      "icon": "Sprosser.png",
+      "status": "Zugvogel",
+      "season": "5-8",
+      "aliases": [],
+      "phonetics": [
+        "81787"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Star",
+      "species_en": "European Starling",
+      "icon": "Star.png",
+      "status": "Teilzieher",
+      "season": "2-11",
+      "aliases": [
+        "Stare",
+        "Staren"
+      ],
+      "phonetics": [
+        "827",
+        "8276"
+      ],
+      "common_rank": 9
+    },
+    {
+      "species_de": "Steinkauz",
+      "species_en": "Little Owl",
+      "icon": "Steinkauz.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Steinkäuze"
+      ],
+      "phonetics": [
+        "82648"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Steinrötel",
+      "species_en": "Rufous-tailed Rock-Thrush",
+      "icon": "Steinrötel.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "826725"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Steinschmätzer",
+      "species_en": "Northern Wheatear",
+      "icon": "Steinschmätzer.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [
+        "Steinschmätzern"
+      ],
+      "phonetics": [
+        "8268687",
+        "82686876"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Steinwälzer",
+      "species_en": "Ruddy Turnstone",
+      "icon": "Steinwälzer.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [],
+      "phonetics": [
+        "8263587"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Stelzenläufer",
+      "species_en": "Black-winged Stilt",
+      "icon": "Stelzenläufer.png",
+      "status": "Zugvogel",
+      "season": "5-8",
+      "aliases": [],
+      "phonetics": [
+        "82586537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Steppenmöwe",
+      "species_en": "Caspian Gull",
+      "icon": "Steppenmöwe.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Steppenmöwen"
+      ],
+      "phonetics": [
+        "82163",
+        "821636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Steppenweihe",
+      "species_en": "",
+      "icon": "Steppenweihe.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Steppenweihen"
+      ],
+      "phonetics": [
+        "82163",
+        "821636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sterntaucher",
+      "species_en": "Red-throated Loon",
+      "icon": "Sterntaucher.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [],
+      "phonetics": [
+        "8276247"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Stieglitz",
+      "species_en": "European Goldfinch",
+      "icon": "Stieglitz.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Stieglitze",
+        "Distelfink",
+        "Distelfinken"
+      ],
+      "phonetics": [
+        "2825364",
+        "28253646",
+        "82458"
+      ],
+      "common_rank": 31
+    },
+    {
+      "species_de": "Stockente",
+      "species_en": "Mallard",
+      "icon": "Stockente.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Stockenten",
+        "Wildente",
+        "Wildenten",
+        "Ente",
+        "Enten"
+      ],
+      "phonetics": [
+        "062",
+        "0626",
+        "35262",
+        "352626",
+        "82462",
+        "824626"
+      ],
+      "common_rank": 10
+    },
+    {
+      "species_de": "Strandpieper",
+      "species_en": "Rock Pipit",
+      "icon": "Strandpieper.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [],
+      "phonetics": [
+        "8276217"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Straßentaube",
+      "species_en": "",
+      "icon": "Straßentaube.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Straßentauben",
+        "Stadttaube",
+        "Stadttauben",
+        "Haustaube",
+        "Haustauben",
+        "Taube",
+        "Tauben"
+      ],
+      "phonetics": [
+        "0821",
+        "08216",
+        "21",
+        "216",
+        "821",
+        "8216",
+        "8278621",
+        "82786216"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Streifengans",
+      "species_en": "Bar-headed Goose",
+      "icon": "Streifengans.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Streifengänse",
+        "Indische Streifengans"
+      ],
+      "phonetics": [
+        "06282736468",
+        "82736468"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sturmmöwe",
+      "species_en": "Common Gull",
+      "icon": "Sturmmöwe.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Sturmmöwen"
+      ],
+      "phonetics": [
+        "82763",
+        "827636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sturmwellenläufer",
+      "species_en": "European Storm-Petrel",
+      "icon": "Sturmwellenläufer.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [],
+      "phonetics": [
+        "8276356537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sumpfläufer",
+      "species_en": "Broad-billed Sandpiper",
+      "icon": "Sumpfläufer.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [],
+      "phonetics": [
+        "8613537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sumpfmeise",
+      "species_en": "Marsh Tit",
+      "icon": "Sumpfmeise.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Sumpfmeisen"
+      ],
+      "phonetics": [
+        "861368",
+        "8613686"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sumpfohreule",
+      "species_en": "Short-eared Owl",
+      "icon": "Sumpfohreule.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Sumpfohreulen"
+      ],
+      "phonetics": [
+        "861375",
+        "8613756"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Sumpfrohrsänger",
+      "species_en": "Marsh Warbler",
+      "icon": "Sumpfrohrsänger.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "861378647"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Säbelschnäbler",
+      "species_en": "Pied Avocet",
+      "icon": "Säbelschnäbler.png",
+      "status": "Zugvogel",
+      "season": "3-10",
+      "aliases": [],
+      "phonetics": [
+        "81586157"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Tafelente",
+      "species_en": "Common Pochard",
+      "icon": "Tafelente.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Tafelenten"
+      ],
+      "phonetics": [
+        "23562",
+        "235626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Taigabirkenzeisig",
+      "species_en": "Common Redpoll",
+      "icon": "Taigabirkenzeisig.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Taigabirkenzeisige"
+      ],
+      "phonetics": [
+        "24174684"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Tannenhäher",
+      "species_en": "Eurasian Nutcracker",
+      "icon": "Tannenhäher.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Tannenhähern"
+      ],
+      "phonetics": [
+        "267",
+        "2676"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Tannenmeise",
+      "species_en": "Coal Tit",
+      "icon": "Tannenmeise.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Tannenmeisen"
+      ],
+      "phonetics": [
+        "268",
+        "2686"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Teichhuhn",
+      "species_en": "Eurasian Moorhen",
+      "icon": "Teichhuhn.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Teichhühner",
+        "Teichralle",
+        "Teichrallen"
+      ],
+      "phonetics": [
+        "246",
+        "2467",
+        "2475",
+        "24756"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Teichralle",
+      "species_en": "",
+      "icon": "Teichralle.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Teichrallen"
+      ],
+      "phonetics": [
+        "2475",
+        "24756"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Teichrohrsänger",
+      "species_en": "Eurasian Reed Warbler",
+      "icon": "Teichrohrsänger.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "2478647"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Temminckstrandläufer",
+      "species_en": "Temminck's Stint",
+      "icon": "Temminckstrandläufer.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [],
+      "phonetics": [
+        "26482762537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Tordalk",
+      "species_en": "Razorbill",
+      "icon": "Tordalk.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Tordalke"
+      ],
+      "phonetics": [
+        "27254"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Trauerente",
+      "species_en": "Common Scoter",
+      "icon": "Trauerente.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Trauerenten"
+      ],
+      "phonetics": [
+        "2762",
+        "27626"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Trauermeise",
+      "species_en": "",
+      "icon": "Trauermeise.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Trauermeisen"
+      ],
+      "phonetics": [
+        "2768",
+        "27686"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Trauerschnäpper",
+      "species_en": "European Pied Flycatcher",
+      "icon": "Trauerschnäpper.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "278617"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Trauerseeschwalbe",
+      "species_en": "Black Tern",
+      "icon": "Trauerseeschwalbe.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Trauerseeschwalben"
+      ],
+      "phonetics": [
+        "278351",
+        "2783516"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Trompeterschwan",
+      "species_en": "",
+      "icon": "Trompeterschwan.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Trompeterschwäne"
+      ],
+      "phonetics": [
+        "276127836"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Trottellumme",
+      "species_en": "Common Murre",
+      "icon": "Trottellumme.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Trottellummen"
+      ],
+      "phonetics": [
+        "27256"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Tundrasaatgans",
+      "species_en": "Tundra Bean-Goose",
+      "icon": "Tundrasaatgans.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Tundrasaatgänse"
+      ],
+      "phonetics": [
+        "262782468"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Turmfalke",
+      "species_en": "Eurasian Kestrel",
+      "icon": "Turmfalke.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Turmfalken",
+        "Falke",
+        "Falken"
+      ],
+      "phonetics": [
+        "276354",
+        "2763546",
+        "354",
+        "3546"
+      ],
+      "common_rank": 35
+    },
+    {
+      "species_de": "Turteltaube",
+      "species_en": "European Turtle-Dove",
+      "icon": "Turteltaube.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Turteltauben"
+      ],
+      "phonetics": [
+        "272521",
+        "2725216"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Tüpfelsumpfhuhn",
+      "species_en": "Spotted Crake",
+      "icon": "Tüpfelsumpfhuhn.png",
+      "status": "Zugvogel",
+      "season": "4-10",
+      "aliases": [
+        "Tüpfelsumpfhühner"
+      ],
+      "phonetics": [
+        "213586136",
+        "2135861367"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Türkentaube",
+      "species_en": "Eurasian Collared-Dove",
+      "icon": "Türkentaube.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Türkentauben"
+      ],
+      "phonetics": [
+        "274621",
+        "2746216"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Uferschnepfe",
+      "species_en": "Black-tailed Godwit",
+      "icon": "Uferschnepfe.png",
+      "status": "Zugvogel",
+      "season": "3-9",
+      "aliases": [
+        "Uferschnepfen"
+      ],
+      "phonetics": [
+        "0378613",
+        "03786136"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Uferschwalbe",
+      "species_en": "Bank Swallow",
+      "icon": "Uferschwalbe.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Uferschwalben"
+      ],
+      "phonetics": [
+        "0378351",
+        "03783516"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Uhu",
+      "species_en": "Eurasian Eagle-Owl",
+      "icon": "Uhu.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Uhus"
+      ],
+      "phonetics": [
+        "0",
+        "08"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Unbekannter Vogel",
+      "species_en": "",
+      "icon": "Unbekannt.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Unbekannt",
+        "unbekannte Vögel",
+        "unbestimmter Vogel"
+      ],
+      "phonetics": [
+        "061462345",
+        "0614627345",
+        "061468",
+        "06182627345"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wacholderdrossel",
+      "species_en": "Fieldfare",
+      "icon": "Wacholderdrossel.png",
+      "status": "Wintergast",
+      "season": "10-4",
+      "aliases": [
+        "Wacholderdrosseln"
+      ],
+      "phonetics": [
+        "345272785",
+        "3452727856"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wachtel",
+      "species_en": "Common Quail",
+      "icon": "Wachtel.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Wachteln"
+      ],
+      "phonetics": [
+        "3425",
+        "34256"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wachtelkönig",
+      "species_en": "Corn Crake",
+      "icon": "Wachtelkönig.png",
+      "status": "Zugvogel",
+      "season": "5-9",
+      "aliases": [
+        "Wachtelkönige"
+      ],
+      "phonetics": [
+        "3425464"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Waldbaumläufer",
+      "species_en": "Eurasian Treecreeper",
+      "icon": "Waldbaumläufer.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "35216537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Waldkauz",
+      "species_en": "Tawny Owl",
+      "icon": "Waldkauz.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Waldkäuze"
+      ],
+      "phonetics": [
+        "35248"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Waldlaubsänger",
+      "species_en": "Wood Warbler",
+      "icon": "Waldlaubsänger.png",
+      "status": "Zugvogel",
+      "season": "4-8",
+      "aliases": [],
+      "phonetics": [
+        "352518647"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Waldohreule",
+      "species_en": "Long-eared Owl",
+      "icon": "Waldohreule.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Waldohreulen",
+        "Eule",
+        "Eulen"
+      ],
+      "phonetics": [
+        "05",
+        "056",
+        "35275",
+        "352756"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Waldsaatgans",
+      "species_en": "Taiga Bean-Goose",
+      "icon": "Waldsaatgans.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Waldsaatgänse",
+        "Saatgans",
+        "Saatgänse"
+      ],
+      "phonetics": [
+        "3582468",
+        "82468"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Waldschnepfe",
+      "species_en": "Eurasian Woodcock",
+      "icon": "Waldschnepfe.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Waldschnepfen"
+      ],
+      "phonetics": [
+        "358613",
+        "3586136"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Waldwasserläufer",
+      "species_en": "Green Sandpiper",
+      "icon": "Waldwasserläufer.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [],
+      "phonetics": [
+        "352387537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wanderfalke",
+      "species_en": "Peregrine Falcon",
+      "icon": "Wanderfalke.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Wanderfalken"
+      ],
+      "phonetics": [
+        "3627354",
+        "36273546"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wasseramsel",
+      "species_en": "White-throated Dipper",
+      "icon": "Wasseramsel.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Wasseramseln"
+      ],
+      "phonetics": [
+        "387685",
+        "3876856"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wasserralle",
+      "species_en": "Water Rail",
+      "icon": "Wasserralle.png",
+      "status": "Teilzieher",
+      "season": "3-10",
+      "aliases": [
+        "Wasserrallen"
+      ],
+      "phonetics": [
+        "3875",
+        "38756"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Weidenmeise",
+      "species_en": "Willow Tit",
+      "icon": "Weidenmeise.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Weidenmeisen"
+      ],
+      "phonetics": [
+        "3268",
+        "32686"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Weidensperling",
+      "species_en": "Spanish Sparrow",
+      "icon": "Weidensperling.png",
+      "status": "Teilzieher",
+      "season": "",
+      "aliases": [
+        "Weidensperlinge"
+      ],
+      "phonetics": [
+        "326817564"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Weißbart-Seeschwalbe",
+      "species_en": "Whiskered Tern",
+      "icon": "Weißbart-Seeschwalbe.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Weißbart-Seeschwalben",
+        "Weißbart Seeschwalbe",
+        "Weißbartseeschwalbe"
+      ],
+      "phonetics": [
+        "38178351",
+        "381783516"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Weißflügel-Seeschwalbe",
+      "species_en": "",
+      "icon": "Weißflügel-Seeschwalbe.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Weißflügel-Seeschwalben",
+        "Weißflügel Seeschwalbe",
+        "Weißflügelseeschwalbe"
+      ],
+      "phonetics": [
+        "3835458351",
+        "38354583516"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Weißrückenspecht",
+      "species_en": "White-backed Woodpecker",
+      "icon": "Weißrückenspecht.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Weißrückenspechte"
+      ],
+      "phonetics": [
+        "387468142",
+        "387468148"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Weißstorch",
+      "species_en": "White Stork",
+      "icon": "Weißstorch.png",
+      "status": "Zugvogel",
+      "season": "3-9",
+      "aliases": [
+        "Weißstörche",
+        "Storch",
+        "Störche",
+        "Klapperstorch"
+      ],
+      "phonetics": [
+        "38274",
+        "45178274",
+        "8274"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Weißwangengans",
+      "species_en": "Barnacle Goose",
+      "icon": "Weißwangengans.png",
+      "status": "Wintergast",
+      "season": "9-4",
+      "aliases": [
+        "Weißwangengänse",
+        "Nonnengans",
+        "Nonnengänse",
+        "weiße Wangengans"
+      ],
+      "phonetics": [
+        "383646468",
+        "6468"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wellenläufer",
+      "species_en": "Leach's Storm-Petrel",
+      "icon": "Wellenläufer.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [],
+      "phonetics": [
+        "356537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wendehals",
+      "species_en": "Eurasian Wryneck",
+      "icon": "Wendehals.png",
+      "status": "Zugvogel",
+      "season": "5-9",
+      "aliases": [
+        "Wendehälse"
+      ],
+      "phonetics": [
+        "36258"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wespenbussard",
+      "species_en": "European Honey-buzzard",
+      "icon": "Wespenbussard.png",
+      "status": "Zugvogel",
+      "season": "5-9",
+      "aliases": [
+        "Wespenbussarde"
+      ],
+      "phonetics": [
+        "38161872",
+        "38161878"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wiedehopf",
+      "species_en": "Eurasian Hoopoe",
+      "icon": "Wiedehopf.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Wiedehopfe"
+      ],
+      "phonetics": [
+        "3213"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wiesenpieper",
+      "species_en": "Meadow Pipit",
+      "icon": "Wiesenpieper.png",
+      "status": "Teilzieher",
+      "season": "3-10",
+      "aliases": [],
+      "phonetics": [
+        "38617"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wiesenweihe",
+      "species_en": "Montagu's Harrier",
+      "icon": "Wiesenweihe.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Wiesenweihen"
+      ],
+      "phonetics": [
+        "3863",
+        "38636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wintergoldhähnchen",
+      "species_en": "Goldcrest",
+      "icon": "Wintergoldhähnchen.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Goldhähnchen"
+      ],
+      "phonetics": [
+        "3627452646",
+        "452646"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Wüstensteinschmätzer",
+      "species_en": "",
+      "icon": "Wüstensteinschmätzer.png",
+      "status": "",
+      "season": "",
+      "aliases": [],
+      "phonetics": [
+        "38268268687"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zaunammer",
+      "species_en": "Cirl Bunting",
+      "icon": "Zaunammer.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Zaunammern"
+      ],
+      "phonetics": [
+        "867",
+        "8676"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zaunkönig",
+      "species_en": "Eurasian Wren",
+      "icon": "Zaunkönig.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Zaunkönige"
+      ],
+      "phonetics": [
+        "86464"
+      ],
+      "common_rank": 23
+    },
+    {
+      "species_de": "Zilpzalp",
+      "species_en": "Common Chiffchaff",
+      "icon": "Zilpzalp.png",
+      "status": "Zugvogel",
+      "season": "3-10",
+      "aliases": [
+        "Zilpzalpe",
+        "Zilp Zalp",
+        "Zilpzalb",
+        "Silbsalp",
+        "Weidenlaubsänger"
+      ],
+      "phonetics": [
+        "326518647",
+        "851851"
+      ],
+      "common_rank": 25
+    },
+    {
+      "species_de": "Zippammer",
+      "species_en": "Rock Bunting",
+      "icon": "Zippammer.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Zippammern"
+      ],
+      "phonetics": [
+        "8167",
+        "81676"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zitronenstelze",
+      "species_en": "",
+      "icon": "Zitronenstelze.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Zitronenstelzen"
+      ],
+      "phonetics": [
+        "82768258",
+        "827682586"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zwergdommel",
+      "species_en": "Little Bittern",
+      "icon": "Zwergdommel.png",
+      "status": "Zugvogel",
+      "season": "4-10",
+      "aliases": [],
+      "phonetics": [
+        "8374265"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zwergfalke",
+      "species_en": "",
+      "icon": "Zwergfalke.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Zwergfalken"
+      ],
+      "phonetics": [
+        "8374354",
+        "83743546"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zwergmöwe",
+      "species_en": "Little Gull",
+      "icon": "Zwergmöwe.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [
+        "Zwergmöwen"
+      ],
+      "phonetics": [
+        "837463",
+        "8374636"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zwergohreule",
+      "species_en": "Eurasian Scops-Owl",
+      "icon": "Zwergohreule.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Zwergohreulen"
+      ],
+      "phonetics": [
+        "837475",
+        "8374756"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zwergscharbe",
+      "species_en": "",
+      "icon": "Zwergscharbe.png",
+      "status": "",
+      "season": "",
+      "aliases": [
+        "Zwergscharben"
+      ],
+      "phonetics": [
+        "8374871",
+        "83748716"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zwergschnepfe",
+      "species_en": "Jack Snipe",
+      "icon": "Zwergschnepfe.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [
+        "Zwergschnepfen"
+      ],
+      "phonetics": [
+        "83748613",
+        "837486136"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zwergschnäpper",
+      "species_en": "Red-breasted Flycatcher",
+      "icon": "Zwergschnäpper.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [],
+      "phonetics": [
+        "83748617"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zwergschwan",
+      "species_en": "Tundra Swan",
+      "icon": "Zwergschwan.png",
+      "status": "Wintergast",
+      "season": "10-3",
+      "aliases": [
+        "Zwergschwäne"
+      ],
+      "phonetics": [
+        "8374836"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zwergseeschwalbe",
+      "species_en": "Little Tern",
+      "icon": "Zwergseeschwalbe.png",
+      "status": "Zugvogel",
+      "season": "4-9",
+      "aliases": [
+        "Zwergseeschwalben"
+      ],
+      "phonetics": [
+        "83748351",
+        "837483516"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zwergstrandläufer",
+      "species_en": "Little Stint",
+      "icon": "Zwergstrandläufer.png",
+      "status": "Durchzieher",
+      "season": "4-5 - 8-10",
+      "aliases": [],
+      "phonetics": [
+        "837482762537"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zwergsäger",
+      "species_en": "Smew",
+      "icon": "Zwergsäger.png",
+      "status": "Wintergast",
+      "season": "11-3",
+      "aliases": [
+        "Zwergseger"
+      ],
+      "phonetics": [
+        "8374847"
+      ],
+      "common_rank": 999
+    },
+    {
+      "species_de": "Zwergtaucher",
+      "species_en": "Little Grebe",
+      "icon": "Zwergtaucher.png",
+      "status": "Standvogel",
+      "season": "",
+      "aliases": [
+        "Zwergtauchern"
+      ],
+      "phonetics": [
+        "8374247",
+        "83742476"
+      ],
+      "common_rank": 999
+    }
+  ]
+}

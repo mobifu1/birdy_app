@@ -6,7 +6,7 @@
  * - Offline-Kartenkachel-Cache für bereits besuchte Spaziergangsgebiete
  */
 
-const SHELL_CACHE = 'birdy-shell-v1.1.2';
+const SHELL_CACHE = 'birdy-shell-v1.1.3';
 const ICONS_CACHE = 'birdy-icons-v1';
 const TILES_CACHE = 'birdy-tiles-v1';
 const MAX_CACHED_TILES = 450;

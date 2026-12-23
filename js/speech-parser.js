@@ -652,10 +652,14 @@
 
   /**
    * iOS-Safari- & Standalone-PWA-kompatibler Web Speech API Controller (FR-2.1)
-   * Behebt WebKit Bug #317741 auf dem iPhone (2. Aufnahme startet rot, empfängt aber
-   * keinen Ton mehr, weil iOS die AVAudioSession nach Aufnahme 1 deaktiviert hat):
-   * -> Synchrones "Prime & Release" per getUserMedia({ audio: true }) direkt im User-Tap
-   *    vor jedem Folge-Start (ohne setTimeout, damit das iOS User-Gesture-Token erhalten bleibt).
+   *
+   * Strategie (V1.1.3): EINE wiederverwendete SpeechRecognition-Instanz für die gesamte
+   * App-Laufzeit. Auf iOS WebKit führt das Erzeugen neuer Instanzen (new SpeechRecognition())
+   * nach der ersten Aufnahme häufig dazu, dass die 2. Instanz zwar startet, aber keinen Ton
+   * mehr empfängt. Kein abort(), kein getUserMedia – nur sauberes start()/stop().
+   *
+   * Zusätzlich wird ein kurzes Ereignis-Protokoll (z. B. "start>audio>end") bei Fehlern
+   * angezeigt, um das Verhalten auf dem iPhone ohne Mac-Debugger analysieren zu können.
    */
   function createRecognizer(callbacks = {}) {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -668,16 +672,27 @@
       };
     }
 
-    let recognition = null;
-    let isListening = false;
-    let isStarting = false;
-    let completedTurns = 0;
-    let activeSessionId = 0;
+    let recognition = null; // Singleton – wird nur EINMAL erzeugt
+    let engineRunning = false; // true zwischen onstart und onend (echter WebKit-Zustand)
+    let wantListening = false; // Nutzer erwartet gerade eine Aufnahme
+    let sessionId = 0;
     let latestTranscript = '';
-    let finalized = false;
+    let delivered = true;
     let silenceTimer = null;
     let watchdogTimer = null;
-    let cleanupTimer = null;
+    let trace = [];
+    let traceStart = 0;
+    let turnCount = 0;
+
+    function log(evt) {
+      const t = ((Date.now() - traceStart) / 1000).toFixed(1);
+      trace.push(`${evt}@${t}`);
+      if (trace.length > 12) trace.shift();
+    }
+
+    function traceText() {
+      return `[#${turnCount} ${trace.join(' > ')}]`;
+    }
 
     function clearTimers() {
       if (silenceTimer) {
@@ -688,143 +703,61 @@
         clearTimeout(watchdogTimer);
         watchdogTimer = null;
       }
-      if (cleanupTimer) {
-        clearTimeout(cleanupTimer);
-        cleanupTimer = null;
-      }
     }
 
-    function detachAndAbort(inst) {
-      if (!inst) return;
-      inst.onstart = null;
-      inst.onresult = null;
-      inst.onerror = null;
-      inst.onend = null;
-      try {
-        inst.abort();
-      } catch (_) {}
-    }
+    function deliver(kind, code, msg) {
+      if (delivered) return;
+      delivered = true;
+      wantListening = false;
+      clearTimers();
 
-    function deliverTranscriptOnce(sessionId) {
-      if (sessionId !== activeSessionId || finalized) return;
-      finalized = true;
-      isListening = false;
-      completedTurns += 1;
-
-      const text = latestTranscript.trim();
-      if (text) {
-        callbacks.onFinalResult?.(text);
+      if (kind === 'result') {
+        callbacks.onFinalResult?.(latestTranscript.trim());
+      } else if (kind === 'error') {
+        callbacks.onError?.(code, `${msg} ${traceText()}`);
       } else {
-        callbacks.onEmpty?.();
+        callbacks.onError?.('no-speech', `Keine Sprache erkannt – bitte erneut antippen. ${traceText()}`);
       }
       callbacks.onEnd?.();
     }
 
-    function gracefulFinish(sessionId, callStop = false) {
-      if (sessionId !== activeSessionId) return;
-      if (silenceTimer) {
-        clearTimeout(silenceTimer);
-        silenceTimer = null;
+    function finishTurn() {
+      if (latestTranscript.trim()) {
+        deliver('result');
+      } else {
+        deliver('empty');
       }
-      if (watchdogTimer) {
-        clearTimeout(watchdogTimer);
-        watchdogTimer = null;
-      }
-
-      const inst = recognition;
-      deliverTranscriptOnce(sessionId);
-
-      if (inst) {
-        if (callStop) {
-          try {
-            inst.stop();
-          } catch (_) {}
-        }
-        // Gib iOS SFSpeechRecognizer bis zu 1,2s für sauberes natürliches onend,
-        // danach Sicherheits-Freigabe per abort()
-        cleanupTimer = setTimeout(() => {
-          if (recognition === inst) {
-            recognition = null;
-          }
-          detachAndAbort(inst);
-        }, 1200);
+      // WebKit sanft beenden lassen (kein abort!)
+      if (engineRunning) {
+        try {
+          recognition.stop();
+        } catch (_) {}
       }
     }
 
-    async function start() {
-      if (isStarting) return;
-      if (isListening) {
-        stop();
-        return;
-      }
-
-      clearTimers();
-      if (recognition) {
-        const stale = recognition;
-        recognition = null;
-        detachAndAbort(stale);
-      }
-
-      activeSessionId += 1;
-      const sessionId = activeSessionId;
-      latestTranscript = '';
-      finalized = false;
-      isStarting = true;
-
-      // WebKit Bug #317741 Workaround für 2. und alle weiteren Aufnahmen auf dem iPhone:
-      // AVAudioSession (PlayAndRecord) direkt im User-Gesture per getUserMedia kurz aufwecken
-      // und Tracks sofort schließen (KEIN setTimeout danach, damit die User-Gesture aktiv bleibt!).
-      if (
-        completedTurns > 0 &&
-        navigator.mediaDevices &&
-        typeof navigator.mediaDevices.getUserMedia === 'function'
-      ) {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          stream.getTracks().forEach((track) => {
-            try {
-              track.stop();
-            } catch (_) {}
-          });
-        } catch (_) {
-          // Falls getUserMedia blockiert ist, trotzdem normal fortfahren
-        }
-      }
-
-      isStarting = false;
-      if (sessionId !== activeSessionId) return;
+    function ensureInstance() {
+      if (recognition) return recognition;
 
       const inst = new SpeechRecognition();
-      recognition = inst;
       inst.lang = 'de-DE';
       inst.continuous = false;
       inst.interimResults = true;
-      inst.maxAlternatives = 3;
-
-      // Sicherheits-Timeout (7,5s), falls gar kein Ton beim Mikrofon ankommt
-      watchdogTimer = setTimeout(() => {
-        if (sessionId !== activeSessionId) return;
-        if (latestTranscript.trim()) {
-          gracefulFinish(sessionId, true);
-        } else {
-          recognition = null;
-          detachAndAbort(inst);
-          isListening = false;
-          finalized = true;
-          completedTurns += 1;
-          callbacks.onEmpty?.();
-          callbacks.onEnd?.();
-        }
-      }, 7500);
+      inst.maxAlternatives = 1;
 
       inst.onstart = () => {
-        if (sessionId !== activeSessionId) return;
-        isListening = true;
-        callbacks.onStart?.();
+        engineRunning = true;
+        log('start');
+        if (wantListening) callbacks.onStart?.();
       };
+      inst.onaudiostart = () => log('audio');
+      inst.onsoundstart = () => log('sound');
+      inst.onspeechstart = () => log('speech');
+      inst.onspeechend = () => log('speechend');
+      inst.onaudioend = () => log('audioend');
 
       inst.onresult = (event) => {
-        if (sessionId !== activeSessionId) return;
+        log('result');
+        if (delivered) return;
         if (watchdogTimer) {
           clearTimeout(watchdogTimer);
           watchdogTimer = null;
@@ -832,114 +765,111 @@
 
         let interim = '';
         let finalStr = '';
-
         for (let i = event.resultIndex; i < event.results.length; i++) {
           const res = event.results[i];
           const text = res[0]?.transcript || '';
-          if (res.isFinal) {
-            finalStr += text;
-          } else {
-            interim += text;
-          }
+          if (res.isFinal) finalStr += text;
+          else interim += text;
         }
 
         if (finalStr.trim()) {
           latestTranscript = finalStr.trim();
           callbacks.onInterim?.(latestTranscript);
-          // Bei continuous=false stoppt WebKit nach isFinal von selbst -> nicht per abort() abwürgen
-          gracefulFinish(sessionId, false);
+          finishTurn();
         } else if (interim.trim()) {
           latestTranscript = interim.trim();
           callbacks.onInterim?.(latestTranscript);
-
           if (silenceTimer) clearTimeout(silenceTimer);
+          const mySession = sessionId;
           silenceTimer = setTimeout(() => {
-            gracefulFinish(sessionId, true);
-          }, 1600);
+            if (mySession === sessionId) finishTurn();
+          }, 1500);
         }
       };
 
       inst.onerror = (event) => {
-        if (sessionId !== activeSessionId) return;
-        clearTimers();
-
         const code = event?.error || 'unknown';
-
-        if (finalized) {
-          if (recognition === inst) recognition = null;
-          detachAndAbort(inst);
-          return;
-        }
+        log(`err:${code}`);
+        if (delivered) return;
 
         if (latestTranscript.trim()) {
-          gracefulFinish(sessionId, false);
+          deliver('result');
           return;
         }
 
-        if (recognition === inst) recognition = null;
-        detachAndAbort(inst);
-        isListening = false;
-        finalized = true;
-        completedTurns += 1;
-
-        if (code === 'no-speech') {
-          callbacks.onError?.(code, 'Keine Sprache erkannt. Bitte noch einmal antippen und sprechen.');
-          callbacks.onEnd?.();
-          return;
-        }
-
-        let msg = `Spracheingabe fehlgeschlagen (${code}) – bitte noch einmal antippen.`;
+        let msg = `Spracheingabe fehlgeschlagen (${code}) – bitte erneut antippen.`;
         if (code === 'not-allowed' || code === 'service-not-allowed') {
-          msg = 'Mikrofon-Zugriff nicht erlaubt. Bitte in iOS freigeben oder Tastatur-Diktat nutzen.';
+          msg = 'Mikrofon-/Spracherkennungs-Zugriff nicht erlaubt.';
         } else if (code === 'network') {
-          msg = 'Kein Mobilfunk für Web-Spracherkennung – nutze das Tastatur-Diktat oder die Artenliste.';
+          msg = 'Keine Verbindung für Web-Spracherkennung – nutze Tastatur-Diktat oder Artenliste.';
+        } else if (code === 'no-speech') {
+          msg = 'Keine Sprache erkannt – bitte erneut antippen.';
         }
-
-        callbacks.onError?.(code, msg);
-        callbacks.onEnd?.();
+        deliver('error', code, msg);
       };
 
       inst.onend = () => {
-        if (cleanupTimer) {
-          clearTimeout(cleanupTimer);
-          cleanupTimer = null;
+        engineRunning = false;
+        log('end');
+        if (!delivered) {
+          if (latestTranscript.trim()) deliver('result');
+          else deliver('empty');
         }
-        if (recognition === inst) {
-          recognition = null;
-        }
-        inst.onstart = null;
-        inst.onresult = null;
-        inst.onerror = null;
-        inst.onend = null;
-
-        if (sessionId !== activeSessionId) return;
-        clearTimers();
-        deliverTranscriptOnce(sessionId);
       };
+
+      recognition = inst;
+      return inst;
+    }
+
+    function start() {
+      if (wantListening) {
+        stop();
+        return;
+      }
+
+      const inst = ensureInstance();
+      sessionId += 1;
+      turnCount += 1;
+      latestTranscript = '';
+      delivered = false;
+      wantListening = true;
+      trace = [];
+      traceStart = Date.now();
+      clearTimers();
+
+      // Sicherheits-Timeout: nach 8 s ohne Ergebnis Aufnahme beenden
+      const mySession = sessionId;
+      watchdogTimer = setTimeout(() => {
+        if (mySession !== sessionId || delivered) return;
+        log('timeout');
+        finishTurn();
+      }, 8000);
+
+      if (engineRunning) {
+        // Vorherige Aufnahme läuft noch im Hintergrund aus – nicht abwürgen
+        log('busy');
+        deliver('error', 'busy', 'Mikrofon beendet gerade die letzte Aufnahme – bitte gleich noch einmal tippen.');
+        return;
+      }
 
       try {
         inst.start();
+        log('call');
       } catch (err) {
-        clearTimers();
-        if (recognition === inst) recognition = null;
-        detachAndAbort(inst);
-        isListening = false;
-        finalized = true;
-        completedTurns += 1;
-        callbacks.onError?.('start-exception', `Mikrofon-Startfehler (${err?.name || 'Fehler'}) – bitte erneut tippen.`);
-        callbacks.onEnd?.();
+        log(`throw:${err?.name || 'Err'}`);
+        deliver('error', 'start-exception', 'Mikrofon konnte nicht gestartet werden – bitte erneut antippen.');
       }
     }
 
     function stop() {
-      isStarting = false;
-      if (!isListening && !recognition) return;
-      gracefulFinish(activeSessionId, true);
+      if (!wantListening) return;
+      log('userstop');
+      finishTurn();
     }
 
     return {
       supported: true,
-      isListening: () => isListening,
+      isListening: () => wantListening,
       start,
       stop
     };

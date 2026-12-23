@@ -537,7 +537,8 @@
           showSnackbar(msg, 3800);
           showQuickPhraseModal(msg);
         } else {
-          showSnackbar(msg, 3200);
+          // Längere Anzeige, damit das Diagnose-Protokoll am iPhone lesbar ist
+          showSnackbar(msg, 9000);
         }
       },
       onEnd() {

@@ -1845,7 +1845,7 @@
           </div>
         </div>
         <button type="button" class="btn-primary" data-close-modal>Verstanden</button>
-        <div style="text-align:center;font-size:0.75rem;font-weight:700;color:var(--text-muted);">Birdy · V1.0-RC1 | 2026</div>
+        <div style="text-align:center;font-size:0.75rem;font-weight:700;color:var(--text-muted);">Birdy · V1.1.5 | 2026</div>
       </div>
       `,
       (sheet) => {

@@ -825,6 +825,9 @@
         let msg = `Spracheingabe fehlgeschlagen (${code}) – bitte erneut antippen.`;
         if (code === 'not-allowed' || code === 'service-not-allowed') {
           msg = 'Mikrofon-/Spracherkennungs-Zugriff nicht erlaubt.';
+          // Defekte/blockierte WebKit-Instanz verwerfen, damit ein späterer manueller Versuch frisch startet
+          recognition = null;
+          engineRunning = false;
         } else if (code === 'network') {
           msg = 'Keine Verbindung für Web-Spracherkennung – nutze Tastatur-Diktat oder Artenliste.';
         } else if (code === 'no-speech') {

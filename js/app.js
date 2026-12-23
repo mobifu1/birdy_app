@@ -5,6 +5,13 @@
 (function () {
   'use strict';
 
+  const isIOS =
+    /iP(hone|ad|od)/.test(navigator.userAgent || '') ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isStandalonePWA =
+    window.matchMedia?.('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
   const state = {
     walks: [],
     currentWalk: null,
@@ -535,7 +542,12 @@
       onError(code, msg) {
         el.listeningBanner.classList.add('hidden');
         el.btnMicRecord.classList.remove('is-recording');
-        if (code === 'unsupported' || code === 'network' || code === 'not-allowed') {
+        if (
+          code === 'unsupported' ||
+          code === 'network' ||
+          code === 'not-allowed' ||
+          code === 'service-not-allowed'
+        ) {
           showSnackbar(msg, 3800);
           showQuickPhraseModal(msg);
         } else {
@@ -786,11 +798,25 @@
   // MANUELLE ARTENAUSWAHL & TASTATUR-/OFFLINE-DIKTAT (FR-2.5)
   // =========================================================================
 
+  function startWebSpeechRecording() {
+    if (!state.recognizer) initSpeechRecognizer();
+    if (!state.recognizer.supported) {
+      showQuickPhraseModal('Dein Browser unterstützt keine direkte Web-Speech-Aufnahme – nutze hier das iPhone-Tastaturdiktat:');
+      return;
+    }
+    if (state.recognizer.isListening()) {
+      state.recognizer.stop();
+    } else {
+      state.recognizer.start();
+    }
+  }
+
   function showQuickPhraseModal(helperNotice = '') {
+    const canTryWebSpeech = Boolean(state.recognizer?.supported);
     openModal(
       `
       <div class="sheet-header">
-        <h3>Satz eingeben / iOS-Diktat</h3>
+        <h3>Beobachtung diktieren</h3>
         <button type="button" class="icon-btn" data-close-modal>✕</button>
       </div>
       ${
@@ -799,16 +825,22 @@
           : ''
       }
       <p style="margin:0;font-size:0.85rem;color:var(--text-secondary);">
-        Tipp fürs Funkloch: Tippe unten auf das <strong>Mikrofon-Symbol der iPhone-Tastatur</strong> (funktioniert auf dem iPhone offline!) oder tippe kurz wie gesprochen:
+        Tippe unten rechts auf das <strong>Mikrofon-Symbol der iPhone-Tastatur</strong> (funktioniert auf neueren iPhones auch <strong>offline</strong>) und sprich z. B. <em>„10 Graugänse gesehen“</em>.
       </p>
       <form id="quickPhraseForm" style="display:flex;flex-direction:column;gap:12px;">
-        <input type="text" id="phraseInput" class="text-input" placeholder="z. B. 10 Graugänse gesehen" autocomplete="off" required>
+        <input type="text" id="phraseInput" class="text-input" placeholder="z. B. 10 Graugänse gesehen" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" required>
         <button type="submit" class="btn-primary">Beobachtung speichern</button>
       </form>
+      ${
+        canTryWebSpeech
+          ? `<button type="button" class="btn-secondary btn-sm" id="btnTryWebSpeech" style="align-self:center;">🎙️ Live-Mikrofon (Web Speech) testen</button>`
+          : ''
+      }
       `,
       (sheet) => {
         const input = sheet.querySelector('#phraseInput');
-        setTimeout(() => input?.focus(), 60);
+        // Synchroner Fokus im Klick-Event, damit iOS die Tastatur direkt öffnet
+        input?.focus();
         sheet.querySelector('[data-close-modal]')?.addEventListener('click', closeModal);
         sheet.querySelector('#quickPhraseForm')?.addEventListener('submit', async (e) => {
           e.preventDefault();
@@ -816,6 +848,10 @@
           if (!phrase) return;
           closeModal();
           await handleSpokenPhrase(phrase);
+        });
+        sheet.querySelector('#btnTryWebSpeech')?.addEventListener('click', () => {
+          closeModal();
+          startWebSpeechRecording();
         });
       }
     );
@@ -1870,16 +1906,12 @@
     });
 
     el.btnMicRecord.addEventListener('click', () => {
-      if (!state.recognizer) initSpeechRecognizer();
-      if (!state.recognizer.supported) {
-        showQuickPhraseModal('Dein Browser unterstützt keine direkte Web-Speech-Aufnahme – nutze hier das iPhone-Tastaturdiktat:');
+      if (isIOS && isStandalonePWA) {
+        dismissQuickConfirm();
+        showQuickPhraseModal();
         return;
       }
-      if (state.recognizer.isListening()) {
-        state.recognizer.stop();
-      } else {
-        state.recognizer.start();
-      }
+      startWebSpeechRecording();
     });
 
     el.btnManualSpecies.addEventListener('click', () => {

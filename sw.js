@@ -6,7 +6,7 @@
  * - Offline-Kartenkachel-Cache für bereits besuchte Spaziergangsgebiete
  */
 
-const SHELL_CACHE = 'birdy-shell-v1.1';
+const SHELL_CACHE = 'birdy-shell-v1.1.1';
 const ICONS_CACHE = 'birdy-icons-v1';
 const TILES_CACHE = 'birdy-tiles-v1';
 const MAX_CACHED_TILES = 450;
@@ -40,7 +40,18 @@ let isWarmingIcons = false;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.addAll(APP_SHELL_FILES)).then(() => self.skipWaiting())
+    (async () => {
+      const cache = await caches.open(SHELL_CACHE);
+      await Promise.all(
+        APP_SHELL_FILES.map(async (url) => {
+          const resp = await fetch(new Request(url, { cache: 'reload' }));
+          if (resp && resp.ok) {
+            await cache.put(url, resp);
+          }
+        })
+      );
+      await self.skipWaiting();
+    })()
   );
 });
 

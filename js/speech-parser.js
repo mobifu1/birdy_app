@@ -651,13 +651,16 @@
   }
 
   /**
-   * iOS-Safari-kompatibler Web Speech API Controller (FR-2.1)
+   * iOS-Safari- & Standalone-PWA-kompatibler Web Speech API Controller (FR-2.1)
+   * Behebt den bekannten iOS-WebKit-Bug, bei dem SFSpeechRecognitionTask / AVAudioSession
+   * nach der 1. Aufnahme gesperrt bleibt ("audio-capture" / "aborted" beim 2. Start).
    */
   function createRecognizer(callbacks = {}) {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
       return {
         supported: false,
+        isListening: () => false,
         start: () => callbacks.onError?.('unsupported', 'Browser-Spracherkennung auf diesem Gerät nicht verfügbar.'),
         stop: () => {}
       };
@@ -665,51 +668,139 @@
 
     let recognition = null;
     let isListening = false;
+    let activeSessionId = 0;
     let latestTranscript = '';
     let finalized = false;
     let silenceTimer = null;
+    let startupWatchdog = null;
 
-    function clearSilenceTimer() {
+    function clearTimers() {
       if (silenceTimer) {
         clearTimeout(silenceTimer);
         silenceTimer = null;
       }
+      if (startupWatchdog) {
+        clearTimeout(startupWatchdog);
+        startupWatchdog = null;
+      }
     }
 
-    function finishWithCurrentTranscript() {
-      clearSilenceTimer();
-      if (finalized) return;
-      finalized = true;
-      const text = latestTranscript.trim();
-      if (text) {
-        callbacks.onFinalResult?.(text);
+    /**
+     * Trennt alle Event-Handler einer SpeechRecognition-Instanz und erzwingt
+     * per abort() die sofortige Freigabe von SFSpeechRecognitionTask & Mikrofon auf iOS.
+     */
+    function destroyInstance(inst, useStopFirst = false) {
+      if (!inst) return;
+      inst.onstart = null;
+      inst.onresult = null;
+      inst.onerror = null;
+      inst.onend = null;
+      inst.onaudioend = null;
+      inst.onspeechend = null;
+
+      if (useStopFirst) {
+        try {
+          inst.stop();
+        } catch (_) {}
+        setTimeout(() => {
+          try {
+            inst.abort();
+          } catch (_) {}
+        }, 120);
       } else {
-        callbacks.onEmpty?.();
+        try {
+          inst.abort();
+        } catch (_) {}
       }
     }
 
-    function start() {
-      if (isListening) {
-        stop();
-        return;
+    /**
+     * Weckt die iOS AVAudioSession (PlayAndRecord) kurz auf, falls WebKit im
+     * Standalone-PWA-Modus den Mikrofon-Kanal nach einer Aufnahme verloren hat.
+     */
+    async function resetIOSAudioSession() {
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+        return false;
       }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach((track) => {
+          try {
+            track.stop();
+          } catch (_) {}
+        });
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
 
-      latestTranscript = '';
-      finalized = false;
-      clearSilenceTimer();
+    function completeSession(sessionId) {
+      if (sessionId !== activeSessionId) return;
+      clearTimers();
 
-      recognition = new SpeechRecognition();
-      recognition.lang = 'de-DE';
-      recognition.continuous = false;
-      recognition.interimResults = true;
-      recognition.maxAlternatives = 3;
+      const inst = recognition;
+      recognition = null;
+      isListening = false;
 
-      recognition.onstart = () => {
+      // Instanz sofort abkoppeln & auf iOS aktiv per abort() freigeben
+      destroyInstance(inst, true);
+
+      if (!finalized) {
+        finalized = true;
+        const text = latestTranscript.trim();
+        if (text) {
+          callbacks.onFinalResult?.(text);
+        } else {
+          callbacks.onEmpty?.();
+        }
+      }
+      callbacks.onEnd?.();
+    }
+
+    function launchAttempt(sessionId, retryCount = 0) {
+      if (sessionId !== activeSessionId) return;
+
+      const inst = new SpeechRecognition();
+      recognition = inst;
+      inst.lang = 'de-DE';
+      inst.continuous = false;
+      inst.interimResults = true;
+      inst.maxAlternatives = 3;
+
+      const startedAt = Date.now();
+
+      // Schutz gegen endloses Hängenbleiben ohne Events auf iOS WebKit
+      clearTimers();
+      startupWatchdog = setTimeout(() => {
+        if (sessionId !== activeSessionId) return;
+        if (latestTranscript.trim()) {
+          completeSession(sessionId);
+        } else {
+          destroyInstance(recognition, false);
+          recognition = null;
+          isListening = false;
+          finalized = true;
+          callbacks.onEmpty?.();
+          callbacks.onEnd?.();
+        }
+      }, 9000);
+
+      inst.onstart = () => {
+        if (sessionId !== activeSessionId) return;
         isListening = true;
-        callbacks.onStart?.();
+        if (retryCount === 0) {
+          callbacks.onStart?.();
+        }
       };
 
-      recognition.onresult = (event) => {
+      inst.onresult = (event) => {
+        if (sessionId !== activeSessionId) return;
+        if (startupWatchdog) {
+          clearTimeout(startupWatchdog);
+          startupWatchdog = null;
+        }
+
         let interim = '';
         let finalStr = '';
 
@@ -726,80 +817,146 @@
         if (finalStr.trim()) {
           latestTranscript = finalStr.trim();
           callbacks.onInterim?.(latestTranscript);
-          finishWithCurrentTranscript();
-          try {
-            recognition.stop();
-          } catch (_) {}
+          completeSession(sessionId);
         } else if (interim.trim()) {
           latestTranscript = interim.trim();
           callbacks.onInterim?.(latestTranscript);
 
-          // iOS Safari Fallback: Automatischer Abschluss nach 1,7s Sprechpause
-          clearSilenceTimer();
+          // iOS Safari liefert oft kein isFinal=true -> nach 1,6s Sprechpause direkt auswerten & Mikrofon freigeben
+          if (silenceTimer) clearTimeout(silenceTimer);
           silenceTimer = setTimeout(() => {
-            try {
-              recognition.stop();
-            } catch (_) {
-              finishWithCurrentTranscript();
-            }
-          }, 1700);
+            completeSession(sessionId);
+          }, 1600);
         }
       };
 
-      recognition.onerror = (event) => {
-        clearSilenceTimer();
-        isListening = false;
+      inst.onerror = (event) => {
+        if (sessionId !== activeSessionId) return;
+        clearTimers();
+
         const code = event?.error || 'unknown';
 
-        // Wenn bereits Zwischen-Text erkannt wurde und Nutzer stoppt ("aborted"), trotzdem auswerten
-        if ((code === 'aborted' || code === 'no-speech') && latestTranscript.trim()) {
-          finishWithCurrentTranscript();
+        // Falls bereits Text erkannt wurde, Ergebnis speichern statt Fehler anzuzeigen
+        if (latestTranscript.trim()) {
+          completeSession(sessionId);
+          return;
+        }
+
+        // Bekannter iOS-PWA-Fehler beim 2. Start ("audio-capture" / "aborted"):
+        // Alte Session hart freigeben, AVAudioSession auffrischen & automatisch neu starten
+        const elapsedMs = Date.now() - startedAt;
+        if ((code === 'audio-capture' || code === 'aborted') && elapsedMs < 2500) {
+          destroyInstance(inst, false);
+          recognition = null;
+
+          if (retryCount === 0) {
+            setTimeout(() => {
+              if (sessionId === activeSessionId) {
+                launchAttempt(sessionId, 1);
+              }
+            }, 260);
+            return;
+          }
+
+          if (retryCount === 1) {
+            resetIOSAudioSession().then((woke) => {
+              if (sessionId !== activeSessionId) return;
+              if (woke) {
+                setTimeout(() => {
+                  if (sessionId === activeSessionId) {
+                    launchAttempt(sessionId, 2);
+                  }
+                }, 220);
+              } else {
+                isListening = false;
+                finalized = true;
+                callbacks.onError?.(code, 'Mikrofon kurz belegt – bitte noch einmal antippen.');
+                callbacks.onEnd?.();
+              }
+            });
+            return;
+          }
+        }
+
+        destroyInstance(inst, false);
+        recognition = null;
+        isListening = false;
+        finalized = true;
+
+        if (code === 'no-speech') {
+          callbacks.onError?.(code, 'Keine Sprache erkannt. Bitte noch einmal antippen und sprechen.');
           callbacks.onEnd?.();
           return;
         }
 
-        let msg = 'Spracheingabe fehlgeschlagen.';
+        let msg = `Spracheingabe fehlgeschlagen (${code}) – bitte noch einmal antippen.`;
         if (code === 'not-allowed' || code === 'service-not-allowed') {
-          msg = 'Mikrofon-Zugriff nicht erlaubt. Bitte in iOS Safari freigeben oder Tastatur-Diktat nutzen.';
+          msg = 'Mikrofon-Zugriff nicht erlaubt. Bitte in iOS freigeben oder Tastatur-Diktat nutzen.';
         } else if (code === 'network') {
           msg = 'Kein Mobilfunk für Web-Spracherkennung – nutze das Tastatur-Diktat oder die Artenliste.';
-        } else if (code === 'no-speech') {
-          msg = 'Keine Sprache erkannt. Bitte noch einmal antippen und sprechen.';
+        } else if (code === 'audio-capture' || code === 'aborted') {
+          // Im Hintergrund Audio-Session für den nächsten Tipp wieder freischalten
+          resetIOSAudioSession();
+          msg = 'iPhone-Mikrofon wurde neu initialisiert – bitte jetzt noch einmal antippen.';
         }
 
-        finalized = true;
         callbacks.onError?.(code, msg);
         callbacks.onEnd?.();
       };
 
-      recognition.onend = () => {
-        clearSilenceTimer();
-        isListening = false;
-        if (!finalized) {
-          finishWithCurrentTranscript();
-        }
-        callbacks.onEnd?.();
+      inst.onend = () => {
+        if (sessionId !== activeSessionId) return;
+        completeSession(sessionId);
       };
 
       try {
-        recognition.start();
-      } catch (err) {
+        inst.start();
+      } catch (_) {
+        destroyInstance(inst, false);
+        recognition = null;
+
+        if (retryCount === 0) {
+          setTimeout(() => {
+            if (sessionId === activeSessionId) {
+              launchAttempt(sessionId, 1);
+            }
+          }, 250);
+          return;
+        }
+
         isListening = false;
-        callbacks.onError?.('start-failed', 'Mikrofon konnte nicht gestartet werden.');
+        finalized = true;
+        resetIOSAudioSession();
+        callbacks.onError?.('start-failed', 'Mikrofon wird vorbereitet – bitte noch einmal antippen.');
+        callbacks.onEnd?.();
       }
     }
 
-    function stop() {
-      clearSilenceTimer();
-      if (recognition && isListening) {
-        try {
-          recognition.stop();
-        } catch (_) {
-          isListening = false;
-          finishWithCurrentTranscript();
-          callbacks.onEnd?.();
-        }
+    function start() {
+      if (isListening) {
+        stop();
+        return;
       }
+
+      // Eventuell noch hängende Vor-Instanz sofort hart per abort() beenden
+      if (recognition) {
+        destroyInstance(recognition, false);
+        recognition = null;
+      }
+
+      clearTimers();
+      activeSessionId += 1;
+      const mySessionId = activeSessionId;
+      latestTranscript = '';
+      finalized = false;
+
+      // Synchron im User-Tap starten, damit iOS WebKit die User-Gesture akzeptiert
+      launchAttempt(mySessionId, 0);
+    }
+
+    function stop() {
+      if (!isListening && !recognition) return;
+      completeSession(activeSessionId);
     }
 
     return {

@@ -274,7 +274,9 @@
   }
 
   function closeWalkToHome() {
-    if (state.recognizer?.isListening?.()) {
+    if (state.recognizer?.shutdown) {
+      state.recognizer.shutdown();
+    } else if (state.recognizer?.isListening?.()) {
       state.recognizer.stop();
     }
     dismissQuickConfirm();
@@ -1066,6 +1068,7 @@
   async function toggleWalkEnd() {
     if (!state.currentWalk) return;
     if (!state.currentWalk.end_time) {
+      if (state.recognizer?.shutdown) state.recognizer.shutdown();
       state.currentWalk.end_time = window.BirdyDB.formatLocalISO(new Date());
       // Sofort nach Abschluss die eBird-Record-CSV erzeugen und am Spaziergang ablegen
       state.currentWalk.ebird = window.BirdyExportImport.generateWalkEBirdPackage(state.currentWalk);
@@ -1897,6 +1900,14 @@
     });
 
     window.addEventListener('hashchange', checkUrlHashImport);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && state.recognizer?.shutdown) {
+        state.recognizer.shutdown();
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      if (state.recognizer?.shutdown) state.recognizer.shutdown();
+    });
   }
 
   function registerServiceWorker() {

@@ -653,13 +653,15 @@
   /**
    * iOS-Safari- & Standalone-PWA-kompatibler Web Speech API Controller (FR-2.1)
    *
-   * Strategie (V1.1.3): EINE wiederverwendete SpeechRecognition-Instanz für die gesamte
-   * App-Laufzeit. Auf iOS WebKit führt das Erzeugen neuer Instanzen (new SpeechRecognition())
-   * nach der ersten Aufnahme häufig dazu, dass die 2. Instanz zwar startet, aber keinen Ton
-   * mehr empfängt. Kein abort(), kein getUserMedia – nur sauberes start()/stop().
+   * Ursache aus Feld-Diagnose [#2 call@0.0 > start@0.0 > audio@0.0 > userstop@6.3]:
+   * Auf iOS WebKit startet ein 2. recognition.start() zwar mit onstart+onaudiostart,
+   * liefert aber keinerlei Ton (kein sound/speech/result) mehr an SFSpeechRecognizer.
    *
-   * Zusätzlich wird ein kurzes Ereignis-Protokoll (z. B. "start>audio>end") bei Fehlern
-   * angezeigt, um das Verhalten auf dem iPhone ohne Mac-Debugger analysieren zu können.
+   * Lösung (V1.1.4): Auf iOS läuft EINE einzige continuous-Session während des
+   * geöffneten Spaziergangs weiter. Zwischen zwei Beobachtungen werden Ergebnisse
+   * einfach über den Index-Marker (baseResultIndex) ignoriert, ohne start() erneut
+   * aufzurufen. Beim Verlassen des Spaziergangs oder im Hintergrund gibt shutdown()
+   * das Mikrofon sauber frei.
    */
   function createRecognizer(callbacks = {}) {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -668,18 +670,25 @@
         supported: false,
         isListening: () => false,
         start: () => callbacks.onError?.('unsupported', 'Browser-Spracherkennung auf diesem Gerät nicht verfügbar.'),
-        stop: () => {}
+        stop: () => {},
+        shutdown: () => {}
       };
     }
 
-    let recognition = null; // Singleton – wird nur EINMAL erzeugt
-    let engineRunning = false; // true zwischen onstart und onend (echter WebKit-Zustand)
-    let wantListening = false; // Nutzer erwartet gerade eine Aufnahme
+    const isIOS =
+      /iP(hone|ad|od)/.test(navigator.userAgent || '') ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    let recognition = null; // Singleton
+    let engineRunning = false; // true zwischen onstart und onend
+    let wantListening = false; // true während aktiver Nutzer-Aufnahme (Button rot)
     let sessionId = 0;
     let latestTranscript = '';
     let delivered = true;
     let silenceTimer = null;
     let watchdogTimer = null;
+    let resultsCount = 0; // Gesamtzahl bisheriger WebKit-Result-Slots in der laufenden Session
+    let baseResultIndex = 0; // Ab diesem Slot gehören Ergebnisse zum aktuellen Turn
     let trace = [];
     let traceStart = 0;
     let turnCount = 0;
@@ -687,7 +696,7 @@
     function log(evt) {
       const t = ((Date.now() - traceStart) / 1000).toFixed(1);
       trace.push(`${evt}@${t}`);
-      if (trace.length > 12) trace.shift();
+      if (trace.length > 14) trace.shift();
     }
 
     function traceText() {
@@ -709,6 +718,7 @@
       if (delivered) return;
       delivered = true;
       wantListening = false;
+      baseResultIndex = resultsCount;
       clearTimers();
 
       if (kind === 'result') {
@@ -721,14 +731,15 @@
       callbacks.onEnd?.();
     }
 
-    function finishTurn() {
+    function finishTurn(forceStopEngine = false) {
       if (latestTranscript.trim()) {
         deliver('result');
       } else {
         deliver('empty');
       }
-      // WebKit sanft beenden lassen (kein abort!)
-      if (engineRunning) {
+      // Auf iOS bleibt die continuous-Session während des Spaziergangs offen,
+      // damit der 2., 3., ... Tipp ohne neues start() sofort weiter funktioniert.
+      if ((forceStopEngine || !isIOS) && engineRunning) {
         try {
           recognition.stop();
         } catch (_) {}
@@ -740,12 +751,14 @@
 
       const inst = new SpeechRecognition();
       inst.lang = 'de-DE';
-      inst.continuous = false;
+      inst.continuous = isIOS;
       inst.interimResults = true;
       inst.maxAlternatives = 1;
 
       inst.onstart = () => {
         engineRunning = true;
+        resultsCount = 0;
+        baseResultIndex = 0;
         log('start');
         if (wantListening) callbacks.onStart?.();
       };
@@ -756,33 +769,43 @@
       inst.onaudioend = () => log('audioend');
 
       inst.onresult = (event) => {
-        log('result');
-        if (delivered) return;
+        const total = event.results.length;
+        resultsCount = total;
+
+        // Ergebnisse in der Pause zwischen zwei Beobachtungen ignorieren
+        if (!wantListening || delivered) {
+          baseResultIndex = total;
+          return;
+        }
+
         if (watchdogTimer) {
           clearTimeout(watchdogTimer);
           watchdogTimer = null;
         }
 
+        const startIdx = Math.max(baseResultIndex, event.resultIndex || 0);
         let interim = '';
         let finalStr = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
+        for (let i = startIdx; i < total; i++) {
           const res = event.results[i];
           const text = res[0]?.transcript || '';
           if (res.isFinal) finalStr += text;
           else interim += text;
         }
 
+        log(`res:${startIdx}/${total}:${finalStr.trim() ? 'F' : interim.trim() ? 'I' : '-'}`);
+
         if (finalStr.trim()) {
           latestTranscript = finalStr.trim();
           callbacks.onInterim?.(latestTranscript);
-          finishTurn();
+          finishTurn(false);
         } else if (interim.trim()) {
           latestTranscript = interim.trim();
           callbacks.onInterim?.(latestTranscript);
           if (silenceTimer) clearTimeout(silenceTimer);
           const mySession = sessionId;
           silenceTimer = setTimeout(() => {
-            if (mySession === sessionId) finishTurn();
+            if (mySession === sessionId) finishTurn(false);
           }, 1500);
         }
       };
@@ -790,7 +813,9 @@
       inst.onerror = (event) => {
         const code = event?.error || 'unknown';
         log(`err:${code}`);
-        if (delivered) return;
+
+        // In der Pause auftretende "no-speech"-Fehler in continuous-Session still ignorieren
+        if (!wantListening || delivered) return;
 
         if (latestTranscript.trim()) {
           deliver('result');
@@ -810,8 +835,10 @@
 
       inst.onend = () => {
         engineRunning = false;
+        resultsCount = 0;
+        baseResultIndex = 0;
         log('end');
-        if (!delivered) {
+        if (wantListening && !delivered) {
           if (latestTranscript.trim()) deliver('result');
           else deliver('empty');
         }
@@ -833,6 +860,7 @@
       latestTranscript = '';
       delivered = false;
       wantListening = true;
+      baseResultIndex = resultsCount;
       trace = [];
       traceStart = Date.now();
       clearTimers();
@@ -842,11 +870,17 @@
       watchdogTimer = setTimeout(() => {
         if (mySession !== sessionId || delivered) return;
         log('timeout');
-        finishTurn();
+        finishTurn(false);
       }, 8000);
 
+      // Auf iOS: Laufende continuous-Session sofort wiederverwenden (kein zweites start()!)
+      if (isIOS && engineRunning) {
+        log(`reuse:${baseResultIndex}`);
+        callbacks.onStart?.();
+        return;
+      }
+
       if (engineRunning) {
-        // Vorherige Aufnahme läuft noch im Hintergrund aus – nicht abwürgen
         log('busy');
         deliver('error', 'busy', 'Mikrofon beendet gerade die letzte Aufnahme – bitte gleich noch einmal tippen.');
         return;
@@ -864,14 +898,27 @@
     function stop() {
       if (!wantListening) return;
       log('userstop');
-      finishTurn();
+      finishTurn(false);
+    }
+
+    function shutdown() {
+      clearTimers();
+      wantListening = false;
+      delivered = true;
+      if (recognition && engineRunning) {
+        try {
+          recognition.stop();
+        } catch (_) {}
+      }
+      callbacks.onEnd?.();
     }
 
     return {
       supported: true,
       isListening: () => wantListening,
       start,
-      stop
+      stop,
+      shutdown
     };
   }
 

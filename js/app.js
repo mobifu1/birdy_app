@@ -38,6 +38,7 @@
     walkMetaText: document.getElementById('walkMetaText'),
     btnShareWalk: document.getElementById('btnShareWalk'),
     btnEditWalkMeta: document.getElementById('btnEditWalkMeta'),
+    btnEBirdWalk: document.getElementById('btnEBirdWalk'),
     btnToggleWalkEnd: document.getElementById('btnToggleWalkEnd'),
     tabBtnEntries: document.getElementById('tabBtnEntries'),
     tabBtnSpecies: document.getElementById('tabBtnSpecies'),
@@ -48,6 +49,7 @@
     panelMap: document.getElementById('panelMap'),
     entriesListContainer: document.getElementById('entriesListContainer'),
     speciesKpiGrid: document.getElementById('speciesKpiGrid'),
+    ebirdWalkCardContainer: document.getElementById('ebirdWalkCardContainer'),
     speciesSummaryContainer: document.getElementById('speciesSummaryContainer'),
     walkMapContainer: document.getElementById('walkMapContainer'),
 
@@ -140,6 +142,21 @@
           )
           .join('');
 
+        const isExportedEBird = Boolean(w.ebird?.exported_at);
+        const ebirdSpeciesCount =
+          w.ebird?.species_count !== undefined
+            ? w.ebird.species_count
+            : !isActive
+            ? window.BirdyExportImport.aggregateSpeciesForEBird(w).speciesCount
+            : 0;
+
+        let ebirdBadgeHtml = '';
+        if (isExportedEBird) {
+          ebirdBadgeHtml = '<span class="badge-pill badge-ebird-done" title="Bereits zu eBird exportiert">✓ eBird</span>';
+        } else if (!isActive && ebirdSpeciesCount > 0) {
+          ebirdBadgeHtml = '<span class="badge-pill badge-ebird-ready" title="eBird-Datei bereit zum Hochladen">🦅 eBird offen</span>';
+        }
+
         return `
           <article class="walk-card${isActive ? ' is-active-walk' : ''}" data-walk-id="${escapeHtml(w.id)}">
             <div class="walk-card-top">
@@ -147,7 +164,8 @@
                 <h3 class="walk-card-title">${escapeHtml(w.name)}</h3>
                 <div class="walk-card-date">${dateStr} · ${startStr} – ${endStr}${w.end_time ? ' Uhr' : ''}</div>
               </div>
-              <div style="display:flex;gap:6px;align-items:center;">
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+                ${ebirdBadgeHtml}
                 ${w.imported ? '<span class="badge-pill badge-imported">Importiert</span>' : ''}
                 ${isActive ? '<span class="badge-pill badge-active">● Aktiv</span>' : ''}
               </div>
@@ -215,11 +233,26 @@
   // GEÖFFNETER SPAZIERGANG (FR-1.3, FR-1.4, FR-4)
   // =========================================================================
 
+  /**
+   * Aktualisiert die vorbereitete eBird-Datei automatisch, solange ein beendeter
+   * Spaziergang noch nicht zu eBird exportiert wurde.
+   */
+  async function syncWalkEBirdIfPending(walk) {
+    if (!walk || !walk.end_time) return walk;
+    if (walk.ebird?.exported_at) return walk;
+    walk.ebird = window.BirdyExportImport.generateWalkEBirdPackage(walk);
+    return window.BirdyDB.saveWalk(walk);
+  }
+
   async function openWalk(walkId, initialTab = null) {
-    const walk = await window.BirdyDB.getWalk(walkId);
+    let walk = await window.BirdyDB.getWalk(walkId);
     if (!walk) {
       showSnackbar('Spaziergang konnte nicht geladen werden.');
       return;
+    }
+
+    if (walk.end_time && (!walk.ebird || !walk.ebird.csv) && !walk.ebird?.exported_at) {
+      walk = await syncWalkEBirdIfPending(walk);
     }
 
     state.currentWalk = walk;
@@ -285,6 +318,20 @@
       el.btnToggleWalkEnd.textContent = '✓ Beendet (Fortsetzen?)';
     } else {
       el.btnToggleWalkEnd.textContent = 'Spaziergang beenden';
+    }
+
+    if (el.btnEBirdWalk) {
+      const showEBirdBtn = Boolean(walk.end_time || walk.ebird?.exported_at);
+      el.btnEBirdWalk.classList.toggle('hidden', !showEBirdBtn);
+      if (walk.ebird?.exported_at) {
+        el.btnEBirdWalk.textContent = '✓ eBird';
+        el.btnEBirdWalk.classList.add('is-exported');
+        el.btnEBirdWalk.title = 'Bereits zu eBird exportiert';
+      } else {
+        el.btnEBirdWalk.textContent = '🦅 eBird';
+        el.btnEBirdWalk.classList.remove('is-exported');
+        el.btnEBirdWalk.title = 'eBird-Export starten';
+      }
     }
 
     el.tabBtnEntries.textContent = `Einträge (${stats.entryCount})`;
@@ -363,6 +410,67 @@
         <div class="kpi-label">Gezählte Vögel</div>
       </div>
     `;
+
+    if (el.ebirdWalkCardContainer) {
+      if (!walk.end_time && !walk.ebird?.exported_at) {
+        el.ebirdWalkCardContainer.innerHTML = '';
+      } else if (walk.ebird?.exported_at) {
+        const expDate = window.BirdyDB.formatGermanDate(walk.ebird.exported_at);
+        const expTime = window.BirdyDB.formatTimeHHMM(walk.ebird.exported_at);
+        const spCount = walk.ebird.species_count ?? stats.speciesCount;
+        const bCount = walk.ebird.bird_count ?? stats.totalBirds;
+        el.ebirdWalkCardContainer.innerHTML = `
+          <div class="ebird-status-card is-exported">
+            <div class="ebird-card-head">
+              <div>
+                <div class="ebird-card-title">✓ Zu eBird exportiert</div>
+                <div class="ebird-card-sub">
+                  Exportiert am ${expDate} um ${expTime} Uhr (${spCount} ${spCount === 1 ? 'Art' : 'Arten'} · ${bCount} Vögel) – gegen Mehrfach-Export markiert.
+                </div>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" id="btnOpenEBirdFromCard">Details</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const pkg =
+          walk.ebird && typeof walk.ebird.csv === 'string'
+            ? walk.ebird
+            : window.BirdyExportImport.generateWalkEBirdPackage(walk);
+        if (pkg.species_count === 0) {
+          el.ebirdWalkCardContainer.innerHTML = `
+            <div class="ebird-status-card" style="border-color:var(--border-strong);">
+              <div class="ebird-card-sub" style="margin:0;">
+                ℹ️ Für eBird sind noch keine benannten Arten vorhanden („Unbekannter Vogel“ wird beim eBird-Export weggelassen).
+              </div>
+            </div>
+          `;
+        } else {
+          const omittedHint =
+            pkg.omitted_unknown_birds > 0
+              ? ` · ${pkg.omitted_unknown_birds}× Unbekannter Vogel weggelassen`
+              : '';
+          el.ebirdWalkCardContainer.innerHTML = `
+            <div class="ebird-status-card">
+              <div>
+                <div class="ebird-card-title">📄 eBird-Datei fertig erzeugt</div>
+                <div class="ebird-card-sub">
+                  <strong>${escapeHtml(pkg.filename)}</strong><br>
+                  ${pkg.species_count} ${pkg.species_count === 1 ? 'Art' : 'Arten'} · ${pkg.bird_count} Vögel zusammengefasst${omittedHint}
+                </div>
+              </div>
+              <button type="button" class="btn-ebird-upload" id="btnOpenEBirdFromCard">
+                <span>🦅</span>
+                <span>Export zu eBird starten</span>
+              </button>
+            </div>
+          `;
+        }
+      }
+      el.ebirdWalkCardContainer
+        .querySelector('#btnOpenEBirdFromCard')
+        ?.addEventListener('click', () => showEBirdExportModal());
+    }
 
     if (stats.speciesSummary.length === 0) {
       el.speciesSummaryContainer.innerHTML = `
@@ -489,7 +597,7 @@
       raw_transcript
     });
 
-    state.currentWalk = walk;
+    state.currentWalk = await syncWalkEBirdIfPending(walk);
     renderCurrentWalk(state.activeTab === 'map');
 
     // FR-3.3: 10 Sekunden lang auf noch präziseren Satelliten-Fix lauschen und automatisch nachschärfen
@@ -619,7 +727,7 @@
           icon: spObj.icon
         });
         if (res) {
-          state.currentWalk = res.walk;
+          state.currentWalk = await syncWalkEBirdIfPending(res.walk);
           renderCurrentWalk(false);
           showQuickConfirmCard(res.entry, false, state.lastConfirm.candidates);
         }
@@ -635,7 +743,7 @@
       const nextCount = act === 'inc' ? currentEntry.count + 1 : Math.max(1, currentEntry.count - 1);
       const res = await window.BirdyDB.updateEntry(walkId, entryId, { count: nextCount });
       if (res) {
-        state.currentWalk = res.walk;
+        state.currentWalk = await syncWalkEBirdIfPending(res.walk);
         renderCurrentWalk(false);
         showQuickConfirmCard(res.entry, state.lastConfirm.isAmbiguous, state.lastConfirm.candidates);
       }
@@ -644,14 +752,14 @@
         observation_type: state.lastConfirm.nextObsToggle
       });
       if (res) {
-        state.currentWalk = res.walk;
+        state.currentWalk = await syncWalkEBirdIfPending(res.walk);
         renderCurrentWalk(false);
         showQuickConfirmCard(res.entry, state.lastConfirm.isAmbiguous, state.lastConfirm.candidates);
       }
     } else if (act === 'undo') {
       const updatedWalk = await window.BirdyDB.deleteEntry(walkId, entryId);
       if (updatedWalk) {
-        state.currentWalk = updatedWalk;
+        state.currentWalk = await syncWalkEBirdIfPending(updatedWalk);
         renderCurrentWalk(false);
       }
       dismissQuickConfirm();
@@ -816,7 +924,7 @@
               icon: spObj.icon
             });
             if (res) {
-              state.currentWalk = res.walk;
+              state.currentWalk = await syncWalkEBirdIfPending(res.walk);
               renderCurrentWalk(false);
               opts.onPicked?.(res.entry);
             }
@@ -926,7 +1034,7 @@
         sheet.querySelector('#btnDeleteEntry')?.addEventListener('click', async () => {
           const updatedWalk = await window.BirdyDB.deleteEntry(state.currentWalk.id, entry.id);
           if (updatedWalk) {
-            state.currentWalk = updatedWalk;
+            state.currentWalk = await syncWalkEBirdIfPending(updatedWalk);
             renderCurrentWalk(false);
           }
           closeModal();
@@ -940,7 +1048,7 @@
             observation_type: obsType
           });
           if (res) {
-            state.currentWalk = res.walk;
+            state.currentWalk = await syncWalkEBirdIfPending(res.walk);
             renderCurrentWalk(false);
           }
           closeModal();
@@ -958,11 +1066,28 @@
     if (!state.currentWalk) return;
     if (!state.currentWalk.end_time) {
       state.currentWalk.end_time = window.BirdyDB.formatLocalISO(new Date());
+      // Sofort nach Abschluss die eBird-Record-CSV erzeugen und am Spaziergang ablegen
+      state.currentWalk.ebird = window.BirdyExportImport.generateWalkEBirdPackage(state.currentWalk);
       state.currentWalk = await window.BirdyDB.saveWalk(state.currentWalk);
       state.activeTab = 'species';
       renderCurrentWalk(true);
-      showSnackbar('Spaziergang beendet – Auswertung & Teilen bereit!');
+
+      const spCount = state.currentWalk.ebird?.species_count || 0;
+      if (spCount > 0) {
+        showSnackbar(
+          `Spaziergang beendet – eBird-Datei (${spCount} ${spCount === 1 ? 'Art' : 'Arten'}) sofort erzeugt!`,
+          3600
+        );
+      } else {
+        showSnackbar('Spaziergang beendet – Auswertung bereit!');
+      }
     } else {
+      if (state.currentWalk.ebird?.exported_at) {
+        const ok = window.confirm(
+          'Dieser Spaziergang wurde bereits als „zu eBird exportiert“ markiert. Trotzdem wieder öffnen und weiterzählen?'
+        );
+        if (!ok) return;
+      }
       state.currentWalk.end_time = null;
       state.currentWalk = await window.BirdyDB.saveWalk(state.currentWalk);
       state.activeTab = 'entries';
@@ -1033,6 +1158,9 @@
             walk.end_time = null;
           }
 
+          if (walk.end_time && !walk.ebird?.exported_at) {
+            walk.ebird = window.BirdyExportImport.generateWalkEBirdPackage(walk);
+          }
           state.currentWalk = await window.BirdyDB.saveWalk(walk);
           closeModal();
           renderCurrentWalk(false);
@@ -1060,6 +1188,7 @@
   function showShareWalkModal() {
     const walk = state.currentWalk;
     if (!walk) return;
+    const isEBirdDone = Boolean(walk.ebird?.exported_at);
 
     openModal(
       `
@@ -1068,6 +1197,18 @@
         <button type="button" class="icon-btn" data-close-modal>✕</button>
       </div>
       <div class="share-options-grid">
+        <button type="button" class="share-option-btn" data-share="ebird" style="border-color:${isEBirdDone ? 'var(--brand-accent)' : '#0284c7'};">
+          <span class="share-opt-icon">${isEBirdDone ? '✅' : '🦅'}</span>
+          <div>
+            <div class="share-opt-title">${isEBirdDone ? 'eBird-Export (bereits exportiert)' : 'Zu eBird exportieren'}</div>
+            <div class="share-opt-desc">${
+              isEBirdDone
+                ? `Exportiert am ${window.BirdyDB.formatGermanDate(walk.ebird.exported_at)} – geschützt vor Doppel-Upload.`
+                : 'Offizielles eBird Record Format (.csv) speichern & eBird im Browser öffnen.'
+            }</div>
+          </div>
+        </button>
+
         <button type="button" class="share-option-btn" data-share="birdy-json">
           <span class="share-opt-icon">🐦</span>
           <div>
@@ -1111,7 +1252,10 @@
           closeModal();
 
           try {
-            if (mode === 'birdy-json') {
+            if (mode === 'ebird') {
+              showEBirdExportModal();
+              return;
+            } else if (mode === 'birdy-json') {
               const res = await window.BirdyExportImport.shareWalkJSON(walk);
               if (res.method === 'download') showSnackbar('Birdy-Datei heruntergeladen.');
             } else if (mode === 'magic-link') {
@@ -1144,6 +1288,346 @@
           } catch (err) {
             showSnackbar('Teilen fehlgeschlagen: ' + (err.message || 'Unbekannter Fehler'));
           }
+        });
+      }
+    );
+  }
+
+  // =========================================================================
+  // EBIRD EXPORT & UPLOAD DIALOG (INKL. DOPPEL-EXPORT-SCHUTZ)
+  // =========================================================================
+
+  function showEBirdExportModal() {
+    const walk = state.currentWalk;
+    if (!walk) return;
+
+    let pkg =
+      walk.ebird && typeof walk.ebird.csv === 'string'
+        ? walk.ebird
+        : window.BirdyExportImport.generateWalkEBirdPackage(walk);
+
+    if (pkg.species_count === 0) {
+      showSnackbar('Keine benannten Vogelarten für eBird vorhanden („Unbekannter Vogel“ wird weggelassen).', 3600);
+      return;
+    }
+
+    const isAlreadyExported = Boolean(walk.ebird?.exported_at);
+    const expDate = isAlreadyExported ? window.BirdyDB.formatGermanDate(walk.ebird.exported_at) : '';
+    const expTime = isAlreadyExported ? window.BirdyDB.formatTimeHHMM(walk.ebird.exported_at) : '';
+
+    const countries = [
+      { code: 'DE', label: 'DE – Deutschland' },
+      { code: 'AT', label: 'AT – Österreich' },
+      { code: 'CH', label: 'CH – Schweiz' },
+      { code: 'NL', label: 'NL – Niederlande' },
+      { code: 'DK', label: 'DK – Dänemark' },
+      { code: 'ES', label: 'ES – Spanien' },
+      { code: 'IT', label: 'IT – Italien' },
+      { code: 'FR', label: 'FR – Frankreich' },
+      { code: 'PL', label: 'PL – Polen' },
+      { code: 'GB', label: 'GB – Großbritannien' },
+      { code: 'SE', label: 'SE – Schweden' },
+      { code: 'NO', label: 'NO – Norwegen' }
+    ];
+
+    const germanStates = window.BirdyExportImport.GERMAN_STATES || [];
+    const meta = pkg.meta;
+    const milesPreview = (Number(meta.distance_km || 0) * 0.621371).toFixed(2);
+    const gpsHint =
+      typeof meta.lat === 'number' && typeof meta.lon === 'number'
+        ? `📍 Startpunkt: ${meta.lat.toFixed(5)}, ${meta.lon.toFixed(5)}`
+        : '⚠️ Keine GPS-Koordinaten vorhanden (Ort bei eBird auf Karte wählen)';
+
+    openModal(
+      `
+      <div class="sheet-header">
+        <h3>🦅 Export zu eBird</h3>
+        <button type="button" class="icon-btn" data-close-modal>✕</button>
+      </div>
+
+      ${
+        isAlreadyExported
+          ? `
+        <div style="padding:11px 12px;border-radius:14px;background:var(--amber-bg);border:1.5px solid var(--amber-border);color:var(--amber-text);font-size:0.84rem;font-weight:700;display:flex;flex-direction:column;gap:8px;">
+          <div>
+            ⚠️ <strong>Bereits zu eBird exportiert!</strong><br>
+            Dieser Spaziergang wurde am <strong>${expDate} um ${expTime} Uhr</strong> exportiert. Bitte nicht erneut bei eBird hochladen, um doppelte Checklisten zu vermeiden.
+          </div>
+          <button type="button" class="btn-secondary btn-sm" id="btnResetEBirdFlag" style="align-self:flex-start;">
+            Markierung „Exportiert“ zurücksetzen
+          </button>
+        </div>
+        `
+          : ''
+      }
+
+      <div style="padding:11px 12px;border-radius:14px;background:var(--bg-app);border:1.5px solid var(--border-color);font-size:0.84rem;">
+        <div style="font-weight:800;color:var(--text-primary);word-break:break-word;">📄 ${escapeHtml(pkg.filename)}</div>
+        <div style="color:var(--text-secondary);font-weight:600;margin-top:2px;">
+          <strong>${pkg.species_count}</strong> ${pkg.species_count === 1 ? 'Art' : 'Arten'} · <strong>${pkg.bird_count}</strong> Vögel zusammengefasst
+          ${pkg.omitted_unknown_birds > 0 ? `<br>ℹ️ ${pkg.omitted_unknown_birds}× „Unbekannter Vogel“ automatisch weggelassen` : ''}
+        </div>
+        <div style="color:var(--text-muted);font-size:0.78rem;margin-top:3px;">${gpsHint}</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="form-field">
+          <label for="ebLocName">Ortsname für eBird</label>
+          <input type="text" id="ebLocName" class="text-input" value="${escapeHtml(meta.location_name)}" maxlength="80">
+        </div>
+
+        <div class="ebird-form-grid-2">
+          <div class="form-field">
+            <label for="ebCountry">Land</label>
+            <select id="ebCountry" class="text-input">
+              ${countries
+                .map(
+                  (c) =>
+                    `<option value="${c.code}"${c.code === meta.country_code ? ' selected' : ''}>${escapeHtml(c.label)}</option>`
+                )
+                .join('')}
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="ebStateSelect">Bundesland / Region</label>
+            <select id="ebStateSelect" class="text-input${meta.country_code !== 'DE' ? ' hidden' : ''}">
+              ${germanStates
+                .map(
+                  (s) =>
+                    `<option value="${s.code}"${s.code === meta.state_code ? ' selected' : ''}>${s.code} – ${escapeHtml(s.name)}</option>`
+                )
+                .join('')}
+            </select>
+            <input type="text" id="ebStateText" class="text-input${meta.country_code === 'DE' ? ' hidden' : ''}" value="${escapeHtml(meta.state_code)}" placeholder="z. B. TI, ZH, NH" maxlength="6">
+          </div>
+        </div>
+
+        <div class="ebird-form-grid-2">
+          <div class="form-field">
+            <label for="ebProtocol">eBird-Protokoll</label>
+            <select id="ebProtocol" class="text-input">
+              <option value="Traveling"${meta.protocol === 'Traveling' ? ' selected' : ''}>Strecke (Traveling)</option>
+              <option value="Stationary"${meta.protocol === 'Stationary' ? ' selected' : ''}>Standort (Stationary)</option>
+              <option value="Incidental"${meta.protocol === 'Incidental' ? ' selected' : ''}>Zufällig (Incidental)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="ebDistanceKm" id="ebDistLabel">Strecke km (${milesPreview} mi)</label>
+            <input type="number" id="ebDistanceKm" class="text-input" step="0.1" min="0.1" max="200" value="${meta.distance_km}" ${meta.protocol !== 'Traveling' ? 'disabled' : ''}>
+          </div>
+        </div>
+
+        <div class="ebird-form-grid-2">
+          <div class="form-field">
+            <label for="ebDuration">Dauer (Minuten)</label>
+            <input type="number" id="ebDuration" class="text-input" step="1" min="1" max="1440" value="${meta.duration_min}" ${meta.protocol === 'Incidental' ? 'disabled' : ''}>
+          </div>
+          <div class="form-field">
+            <label for="ebObservers">Beobachter</label>
+            <input type="number" id="ebObservers" class="text-input" step="1" min="1" max="99" value="${meta.observers}">
+          </div>
+        </div>
+
+        <label class="ebird-check-row">
+          <input type="checkbox" id="ebComplete" ${meta.complete ? 'checked' : ''} ${meta.protocol === 'Incidental' ? 'disabled' : ''}>
+          <span>Vollständige Liste (alle beobachteten Arten gemeldet)</span>
+        </label>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:2px;">
+        <button type="button" class="${isAlreadyExported ? 'btn-secondary' : 'btn-primary'}" id="btnSaveEBirdFile">
+          <span>💾</span>
+          <span id="btnSaveEBirdFileLabel">1. eBird-Datei auf iPhone speichern (.csv)</span>
+        </button>
+
+        <a href="${window.BirdyExportImport.EBIRD_UPLOAD_URL}" target="_blank" rel="noopener noreferrer" class="btn-ebird-upload${isAlreadyExported ? ' is-disabled-look' : ''}" id="linkOpenEBirdWeb">
+          <span>🦅</span>
+          <span>2. eBird im Browser öffnen (Face ID Login) ↗</span>
+        </a>
+
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-secondary btn-sm" id="btnShareEBirdSheet" style="flex:1;">
+            📤 Per Teilen / AirDrop senden
+          </button>
+          ${
+            !isAlreadyExported
+              ? `<button type="button" class="btn-secondary btn-sm" id="btnMarkEBirdDoneOnly" style="flex:1;">
+                  ✓ Als exportiert markieren
+                 </button>`
+              : ''
+          }
+        </div>
+
+        <div style="font-size:0.77rem;color:var(--text-secondary);line-height:1.38;padding:4px 2px 0;">
+          💡 <strong>Bei eBird nach Face-ID-Login:</strong> Format <em>„eBird Record Format (Extended)“</em> (Datensatzformat) wählen und die gespeicherte <code>_ebird.csv</code> aus <em>Downloads</em> hochladen.
+        </div>
+      </div>
+      `,
+      (sheet) => {
+        sheet.querySelector('[data-close-modal]')?.addEventListener('click', closeModal);
+
+        const locInput = sheet.querySelector('#ebLocName');
+        const countrySel = sheet.querySelector('#ebCountry');
+        const stateSel = sheet.querySelector('#ebStateSelect');
+        const stateTxt = sheet.querySelector('#ebStateText');
+        const protoSel = sheet.querySelector('#ebProtocol');
+        const distInput = sheet.querySelector('#ebDistanceKm');
+        const distLabel = sheet.querySelector('#ebDistLabel');
+        const durInput = sheet.querySelector('#ebDuration');
+        const obsInput = sheet.querySelector('#ebObservers');
+        const compCheck = sheet.querySelector('#ebComplete');
+        const saveBtnLabel = sheet.querySelector('#btnSaveEBirdFileLabel');
+
+        let fileSavedInThisSession = false;
+
+        function collectAndRebuildPackage() {
+          const cCode = countrySel.value || 'DE';
+          const sCode = (cCode === 'DE' ? stateSel.value : stateTxt.value).trim().toUpperCase();
+          const proto = protoSel.value || 'Traveling';
+          const distKm = Math.max(0.1, parseFloat(distInput.value) || 0.5);
+          const durMin = Math.max(1, parseInt(durInput.value, 10) || 15);
+          const obs = Math.max(1, parseInt(obsInput.value, 10) || 1);
+          const comp = proto === 'Incidental' ? false : Boolean(compCheck.checked);
+
+          // Lokale Nutzer-Vorlieben dauerhaft auf dem iPhone speichern
+          window.BirdyExportImport.saveEBirdPrefs({
+            country_code: cCode,
+            state_code: sCode,
+            observers: obs,
+            complete: comp
+          });
+
+          pkg = window.BirdyExportImport.generateWalkEBirdPackage(walk, {
+            location_name: locInput.value.trim() || walk.name,
+            country_code: cCode,
+            state_code: sCode,
+            protocol: proto,
+            distance_km: distKm,
+            duration_min: durMin,
+            observers: obs,
+            complete: comp
+          });
+
+          walk.ebird = pkg;
+          return pkg;
+        }
+
+        function syncFormStates() {
+          const isDE = countrySel.value === 'DE';
+          stateSel.classList.toggle('hidden', !isDE);
+          stateTxt.classList.toggle('hidden', isDE);
+
+          const proto = protoSel.value;
+          distInput.disabled = proto !== 'Traveling';
+          durInput.disabled = proto === 'Incidental';
+          if (proto === 'Incidental') {
+            compCheck.checked = false;
+            compCheck.disabled = true;
+          } else {
+            compCheck.disabled = false;
+          }
+
+          const km = Math.max(0, parseFloat(distInput.value) || 0);
+          distLabel.textContent = `Strecke km (${(km * 0.621371).toFixed(2)} mi)`;
+        }
+
+        [locInput, countrySel, stateSel, stateTxt, protoSel, distInput, durInput, obsInput, compCheck].forEach(
+          (ctrl) => {
+            ctrl?.addEventListener('change', async () => {
+              syncFormStates();
+              collectAndRebuildPackage();
+              state.currentWalk = await window.BirdyDB.saveWalk(walk);
+              renderCurrentWalk(false);
+            });
+          }
+        );
+
+        distInput?.addEventListener('input', syncFormStates);
+
+        async function markAsExportedAndPersist() {
+          const latest = collectAndRebuildPackage();
+          latest.exported_at = window.BirdyDB.formatLocalISO(new Date());
+          walk.ebird = latest;
+          state.currentWalk = await window.BirdyDB.saveWalk(walk);
+          renderCurrentWalk(false);
+        }
+
+        sheet.querySelector('#btnResetEBirdFlag')?.addEventListener('click', async () => {
+          if (walk.ebird) {
+            walk.ebird.exported_at = null;
+          }
+          state.currentWalk = await window.BirdyDB.saveWalk(walk);
+          renderCurrentWalk(false);
+          closeModal();
+          showSnackbar('eBird-Markierung zurückgesetzt.');
+          showEBirdExportModal();
+        });
+
+        sheet.querySelector('#btnSaveEBirdFile')?.addEventListener('click', async () => {
+          if (walk.ebird?.exported_at) {
+            const ok = window.confirm(
+              'Dieser Spaziergang ist bereits als „zu eBird exportiert“ markiert. Möchtest du die CSV-Datei wirklich erneut speichern?'
+            );
+            if (!ok) return;
+          }
+          const latest = collectAndRebuildPackage();
+          state.currentWalk = await window.BirdyDB.saveWalk(walk);
+          window.BirdyExportImport.downloadEBirdCSV(latest);
+          fileSavedInThisSession = true;
+          if (saveBtnLabel) {
+            saveBtnLabel.textContent = '✓ 1. Datei gespeichert – jetzt Schritt 2 tippen';
+          }
+          showSnackbar('eBird-CSV gespeichert!');
+        });
+
+        sheet.querySelector('#btnShareEBirdSheet')?.addEventListener('click', async () => {
+          if (walk.ebird?.exported_at) {
+            const ok = window.confirm(
+              'Dieser Spaziergang ist bereits als „zu eBird exportiert“ markiert. Datei wirklich erneut teilen?'
+            );
+            if (!ok) return;
+          }
+          const latest = collectAndRebuildPackage();
+          state.currentWalk = await window.BirdyDB.saveWalk(walk);
+          const res = await window.BirdyExportImport.shareEBirdCSV(latest);
+          if (res.method !== 'aborted') {
+            fileSavedInThisSession = true;
+            if (saveBtnLabel) {
+              saveBtnLabel.textContent = '✓ 1. Datei bereitgestellt';
+            }
+          }
+        });
+
+        sheet.querySelector('#btnMarkEBirdDoneOnly')?.addEventListener('click', async () => {
+          await markAsExportedAndPersist();
+          closeModal();
+          showSnackbar('✓ Spaziergang als „zu eBird exportiert“ markiert!');
+        });
+
+        sheet.querySelector('#linkOpenEBirdWeb')?.addEventListener('click', async (e) => {
+          if (walk.ebird?.exported_at) {
+            const ok = window.confirm(
+              'Achtung: Dieser Spaziergang wurde bereits zu eBird exportiert! Trotzdem eBird-Upload erneut öffnen?'
+            );
+            if (!ok) {
+              e.preventDefault();
+              return;
+            }
+          }
+
+          const latest = collectAndRebuildPackage();
+          if (!fileSavedInThisSession) {
+            try {
+              window.BirdyExportImport.downloadEBirdCSV(latest);
+              fileSavedInThisSession = true;
+            } catch (_) {
+              // Link-Öffnung nicht blockieren
+            }
+          }
+
+          await markAsExportedAndPersist();
+          closeModal();
+          showSnackbar('✓ Als zu eBird exportiert markiert!');
         });
       }
     );
@@ -1368,6 +1852,7 @@
     el.btnBackHome.addEventListener('click', closeWalkToHome);
     el.btnShareWalk.addEventListener('click', showShareWalkModal);
     el.btnEditWalkMeta.addEventListener('click', showEditWalkMetaModal);
+    el.btnEBirdWalk?.addEventListener('click', showEBirdExportModal);
     el.btnToggleWalkEnd.addEventListener('click', toggleWalkEnd);
 
     el.tabBtnEntries.addEventListener('click', () => switchTab('entries'));

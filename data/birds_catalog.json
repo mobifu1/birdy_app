@@ -4,7 +4,7 @@
   "species": [
     {
       "species_de": "Abdimstorch",
-      "species_en": "",
+      "species_en": "Abdim's Stork",
       "icon": "Abdimstorch.png",
       "status": "",
       "season": "",
@@ -18,7 +18,7 @@
     },
     {
       "species_de": "Alpenbirkenzeisig",
-      "species_en": "Lesser Redpoll",
+      "species_en": "Redpoll (Lesser)",
       "icon": "Alpenbirkenzeisig.png",
       "status": "Wintergast",
       "season": "10-3",
@@ -103,7 +103,7 @@
     },
     {
       "species_de": "Auerhuhn",
-      "species_en": "",
+      "species_en": "Western Capercaillie",
       "icon": "Auerhuhn.png",
       "status": "",
       "season": "",
@@ -133,7 +133,7 @@
     },
     {
       "species_de": "Bachpieper",
-      "species_en": "",
+      "species_en": "Water Pipit",
       "icon": "Bachpieper.png",
       "status": "",
       "season": "",
@@ -314,7 +314,7 @@
     },
     {
       "species_de": "Bindenkreuzschnabel",
-      "species_en": "",
+      "species_en": "White-winged Crossbill",
       "icon": "Bindenkreuzschnabel.png",
       "status": "",
       "season": "",
@@ -328,7 +328,7 @@
     },
     {
       "species_de": "Birkenzeisig",
-      "species_en": "",
+      "species_en": "Redpoll",
       "icon": "Birkenzeisig.png",
       "status": "",
       "season": "",
@@ -354,7 +354,7 @@
     },
     {
       "species_de": "Blauelster",
-      "species_en": "",
+      "species_en": "Iberian Magpie",
       "icon": "Blauelster.png",
       "status": "",
       "season": "",
@@ -412,7 +412,7 @@
     },
     {
       "species_de": "Blaustirnamazone",
-      "species_en": "",
+      "species_en": "Turquoise-fronted Amazon",
       "icon": "Blaustirnamazone.png",
       "status": "",
       "season": "",
@@ -566,7 +566,7 @@
     },
     {
       "species_de": "Brautente",
-      "species_en": "",
+      "species_en": "Wood Duck",
       "icon": "Brautente.png",
       "status": "",
       "season": "",
@@ -633,7 +633,7 @@
     },
     {
       "species_de": "Carolinakrickente",
-      "species_en": "",
+      "species_en": "Green-winged Teal (American)",
       "icon": "Carolinakrickente.png",
       "status": "",
       "season": "",
@@ -665,7 +665,7 @@
     },
     {
       "species_de": "Doppelschnepfe",
-      "species_en": "",
+      "species_en": "Great Snipe",
       "icon": "Doppelschnepfe.png",
       "status": "",
       "season": "",
@@ -1039,7 +1039,7 @@
     },
     {
       "species_de": "Gans",
-      "species_en": "",
+      "species_en": "goose sp.",
       "icon": "Gans.png",
       "status": "",
       "season": "",
@@ -1277,7 +1277,7 @@
     },
     {
       "species_de": "Großtrappe",
-      "species_en": "",
+      "species_en": "Great Bustard",
       "icon": "Großtrappe.png",
       "status": "",
       "season": "",
@@ -1353,7 +1353,7 @@
     },
     {
       "species_de": "Habicht",
-      "species_en": "Northern Goshawk",
+      "species_en": "Eurasian Goshawk",
       "icon": "Habicht.png",
       "status": "Standvogel",
       "season": "",
@@ -1382,7 +1382,7 @@
     },
     {
       "species_de": "Halsbandschnäpper",
-      "species_en": "",
+      "species_en": "Collared Flycatcher",
       "icon": "Halsbandschnäpper.png",
       "status": "",
       "season": "",
@@ -1955,7 +1955,7 @@
     },
     {
       "species_de": "Kuhreiher",
-      "species_en": "Cattle Egret",
+      "species_en": "Western Cattle-Egret",
       "icon": "Kuhreiher.png",
       "status": "Standvogel",
       "season": "",
@@ -2096,7 +2096,7 @@
     },
     {
       "species_de": "Mehlschwalbe",
-      "species_en": "Common House-Martin",
+      "species_en": "Western House-Martin",
       "icon": "Mehlschwalbe.png",
       "status": "Zugvogel",
       "season": "4-8",
@@ -2184,7 +2184,7 @@
     },
     {
       "species_de": "Moorente",
-      "species_en": "",
+      "species_en": "Ferruginous Duck",
       "icon": "Moorente.png",
       "status": "",
       "season": "",
@@ -2211,7 +2211,7 @@
     },
     {
       "species_de": "Moschusente",
-      "species_en": "",
+      "species_en": "Muscovy Duck",
       "icon": "Moschusente.png",
       "status": "",
       "season": "",
@@ -2264,7 +2264,7 @@
     },
     {
       "species_de": "Mönchssittich",
-      "species_en": "",
+      "species_en": "Monk Parakeet",
       "icon": "Mönchssittich.png",
       "status": "",
       "season": "",
@@ -2278,7 +2278,7 @@
     },
     {
       "species_de": "Möwe",
-      "species_en": "",
+      "species_en": "gull sp.",
       "icon": "Möwe.png",
       "status": "",
       "season": "",
@@ -2383,7 +2383,7 @@
     },
     {
       "species_de": "Odinshühnchen",
-      "species_en": "",
+      "species_en": "Red-necked Phalarope",
       "icon": "Odinshühnchen.png",
       "status": "",
       "season": "",
@@ -2446,7 +2446,7 @@
     },
     {
       "species_de": "Papagei",
-      "species_en": "",
+      "species_en": "parrot sp.",
       "icon": "Papagei.png",
       "status": "",
       "season": "",
@@ -2503,7 +2503,7 @@
     },
     {
       "species_de": "Pharaonenibis",
-      "species_en": "",
+      "species_en": "African Sacred Ibis",
       "icon": "Pharaonenibis.png",
       "status": "",
       "season": "",
@@ -2669,7 +2669,7 @@
     },
     {
       "species_de": "Regenbrachvogel",
-      "species_en": "Whimbrel",
+      "species_en": "Eurasian Whimbrel",
       "icon": "Regenbrachvogel.png",
       "status": "Durchzieher",
       "season": "4-5 - 8-9",
@@ -2748,7 +2748,7 @@
     },
     {
       "species_de": "Ringschnabelente",
-      "species_en": "",
+      "species_en": "Ring-necked Duck",
       "icon": "Ringschnabelente.png",
       "status": "",
       "season": "",
@@ -2846,7 +2846,7 @@
     },
     {
       "species_de": "Rotfußfalke",
-      "species_en": "",
+      "species_en": "Red-footed Falcon",
       "icon": "Rotfußfalke.png",
       "status": "",
       "season": "",
@@ -2861,7 +2861,7 @@
     },
     {
       "species_de": "Rothalsgans",
-      "species_en": "",
+      "species_en": "Red-breasted Goose",
       "icon": "Rothalsgans.png",
       "status": "",
       "season": "",
@@ -2903,7 +2903,7 @@
     },
     {
       "species_de": "Rotkopfwürger",
-      "species_en": "",
+      "species_en": "Woodchat Shrike",
       "icon": "Rotkopfwürger.png",
       "status": "",
       "season": "",
@@ -2936,7 +2936,7 @@
     },
     {
       "species_de": "Rotrückenwürger",
-      "species_en": "",
+      "species_en": "Red-backed Shrike",
       "icon": "Rotrückenwürger.png",
       "status": "",
       "season": "",
@@ -2960,7 +2960,7 @@
     },
     {
       "species_de": "Rotschulterente",
-      "species_en": "",
+      "species_en": "Ringed Teal",
       "icon": "Rotschulterente.png",
       "status": "",
       "season": "",
@@ -2975,7 +2975,7 @@
     },
     {
       "species_de": "Rötelschwalbe",
-      "species_en": "",
+      "species_en": "European Red-rumped Swallow",
       "icon": "Rötelschwalbe.png",
       "status": "",
       "season": "",
@@ -3020,7 +3020,7 @@
     },
     {
       "species_de": "Samtkopfgrasmücke",
-      "species_en": "",
+      "species_en": "Sardinian Warbler",
       "icon": "Samtkopfgrasmücke.png",
       "status": "",
       "season": "",
@@ -3115,7 +3115,7 @@
     },
     {
       "species_de": "Schleiereule",
-      "species_en": "Barn Owl",
+      "species_en": "Western Barn Owl",
       "icon": "Schleiereule.png",
       "status": "Standvogel",
       "season": "",
@@ -3175,7 +3175,7 @@
     },
     {
       "species_de": "Schreiadler",
-      "species_en": "",
+      "species_en": "Lesser Spotted Eagle",
       "icon": "Schreiadler.png",
       "status": "",
       "season": "",
@@ -3370,7 +3370,7 @@
     },
     {
       "species_de": "Sichelstrandläufer",
-      "species_en": "",
+      "species_en": "Curlew Sandpiper",
       "icon": "Sichelstrandläufer.png",
       "status": "",
       "season": "",
@@ -3382,7 +3382,7 @@
     },
     {
       "species_de": "Sichler",
-      "species_en": "",
+      "species_en": "Glossy Ibis",
       "icon": "Sichler.png",
       "status": "",
       "season": "",
@@ -3394,7 +3394,7 @@
     },
     {
       "species_de": "Silbermöwe",
-      "species_en": "Herring Gull",
+      "species_en": "European Herring Gull",
       "icon": "Silbermöwe.png",
       "status": "Standvogel",
       "season": "",
@@ -3643,7 +3643,7 @@
     },
     {
       "species_de": "Steppenweihe",
-      "species_en": "",
+      "species_en": "Pallid Harrier",
       "icon": "Steppenweihe.png",
       "status": "",
       "season": "",
@@ -3723,7 +3723,7 @@
     },
     {
       "species_de": "Straßentaube",
-      "species_en": "",
+      "species_en": "Rock Pigeon (Feral Pigeon)",
       "icon": "Straßentaube.png",
       "status": "",
       "season": "",
@@ -3874,7 +3874,7 @@
     },
     {
       "species_de": "Taigabirkenzeisig",
-      "species_en": "Common Redpoll",
+      "species_en": "Redpoll (Common)",
       "icon": "Taigabirkenzeisig.png",
       "status": "Wintergast",
       "season": "10-3",
@@ -3937,7 +3937,7 @@
     },
     {
       "species_de": "Teichralle",
-      "species_en": "",
+      "species_en": "Eurasian Moorhen",
       "icon": "Teichralle.png",
       "status": "",
       "season": "",
@@ -4005,7 +4005,7 @@
     },
     {
       "species_de": "Trauermeise",
-      "species_en": "",
+      "species_en": "Sombre Tit",
       "icon": "Trauermeise.png",
       "status": "",
       "season": "",
@@ -4047,7 +4047,7 @@
     },
     {
       "species_de": "Trompeterschwan",
-      "species_en": "",
+      "species_en": "Trumpeter Swan",
       "icon": "Trompeterschwan.png",
       "status": "",
       "season": "",
@@ -4198,7 +4198,7 @@
     },
     {
       "species_de": "Unbekannter Vogel",
-      "species_en": "",
+      "species_en": "bird sp.",
       "icon": "Unbekannt.png",
       "status": "",
       "season": "",
@@ -4453,7 +4453,7 @@
     },
     {
       "species_de": "Weißflügel-Seeschwalbe",
-      "species_en": "",
+      "species_en": "White-winged Tern",
       "icon": "Weißflügel-Seeschwalbe.png",
       "status": "",
       "season": "",
@@ -4619,7 +4619,7 @@
     },
     {
       "species_de": "Wüstensteinschmätzer",
-      "species_en": "",
+      "species_en": "Desert Wheatear",
       "icon": "Wüstensteinschmätzer.png",
       "status": "",
       "season": "",
@@ -4694,7 +4694,7 @@
     },
     {
       "species_de": "Zitronenstelze",
-      "species_en": "",
+      "species_en": "Citrine Wagtail",
       "icon": "Zitronenstelze.png",
       "status": "",
       "season": "",
@@ -4721,7 +4721,7 @@
     },
     {
       "species_de": "Zwergfalke",
-      "species_en": "",
+      "species_en": "Merlin",
       "icon": "Zwergfalke.png",
       "status": "",
       "season": "",
@@ -4766,7 +4766,7 @@
     },
     {
       "species_de": "Zwergscharbe",
-      "species_en": "",
+      "species_en": "Pygmy Cormorant",
       "icon": "Zwergscharbe.png",
       "status": "",
       "season": "",

@@ -247,6 +247,63 @@ COMMON_SPECIES_ORDER = [
     "Turmfalke", "Rotmilan", "Eisvogel", "Mauersegler", "Rauchschwalbe",
 ]
 
+# Offizielle englische eBird/Clements-Artnamen für die 42 zusätzlichen Arten aus bird_icons/
+# sowie Aktualisierungen aktueller europäischer eBird-Taxonomie-Splits (2023–2025)
+EBIRD_ENGLISH_NAMES = {
+    # --- 42 zusätzliche Arten aus bird_icons/ ---
+    "Abdimstorch": "Abdim's Stork",
+    "Auerhuhn": "Western Capercaillie",
+    "Bachpieper": "Water Pipit",
+    "Bindenkreuzschnabel": "White-winged Crossbill",
+    "Birkenzeisig": "Redpoll",
+    "Blauelster": "Iberian Magpie",
+    "Blaustirnamazone": "Turquoise-fronted Amazon",
+    "Brautente": "Wood Duck",
+    "Carolinakrickente": "Green-winged Teal (American)",
+    "Doppelschnepfe": "Great Snipe",
+    "Gans": "goose sp.",
+    "Großtrappe": "Great Bustard",
+    "Halsbandschnäpper": "Collared Flycatcher",
+    "Moorente": "Ferruginous Duck",
+    "Moschusente": "Muscovy Duck",
+    "Mönchssittich": "Monk Parakeet",
+    "Möwe": "gull sp.",
+    "Odinshühnchen": "Red-necked Phalarope",
+    "Papagei": "parrot sp.",
+    "Pharaonenibis": "African Sacred Ibis",
+    "Ringschnabelente": "Ring-necked Duck",
+    "Rotfußfalke": "Red-footed Falcon",
+    "Rothalsgans": "Red-breasted Goose",
+    "Rotkopfwürger": "Woodchat Shrike",
+    "Rotrückenwürger": "Red-backed Shrike",
+    "Rotschulterente": "Ringed Teal",
+    "Rötelschwalbe": "European Red-rumped Swallow",
+    "Samtkopfgrasmücke": "Sardinian Warbler",
+    "Schreiadler": "Lesser Spotted Eagle",
+    "Sichelstrandläufer": "Curlew Sandpiper",
+    "Sichler": "Glossy Ibis",
+    "Steppenweihe": "Pallid Harrier",
+    "Straßentaube": "Rock Pigeon (Feral Pigeon)",
+    "Teichralle": "Eurasian Moorhen",
+    "Trauermeise": "Sombre Tit",
+    "Trompeterschwan": "Trumpeter Swan",
+    "Unbekannter Vogel": "bird sp.",
+    "Weißflügel-Seeschwalbe": "White-winged Tern",
+    "Wüstensteinschmätzer": "Desert Wheatear",
+    "Zitronenstelze": "Citrine Wagtail",
+    "Zwergfalke": "Merlin",
+    "Zwergscharbe": "Pygmy Cormorant",
+    # --- Aktuelle eBird/Clements Taxonomie-Splits für Europa ---
+    "Alpenbirkenzeisig": "Redpoll (Lesser)",
+    "Habicht": "Eurasian Goshawk",
+    "Kuhreiher": "Western Cattle-Egret",
+    "Mehlschwalbe": "Western House-Martin",
+    "Regenbrachvogel": "Eurasian Whimbrel",
+    "Schleiereule": "Western Barn Owl",
+    "Silbermöwe": "European Herring Gull",
+    "Taigabirkenzeisig": "Redpoll (Common)",
+}
+
 
 def generate_german_plurals(name: str) -> list[str]:
     """Erzeugt reguläre deutsche Mehrzahlformen für zusammengesetzte Vogelnamen."""
@@ -434,7 +491,7 @@ def main():
             icon_file = "Unbekannt.png"
         species_map[de_name] = {
             "species_de": de_name,
-            "species_en": en_name,
+            "species_en": EBIRD_ENGLISH_NAMES.get(de_name, en_name),
             "icon": icon_file,
             "status": meta.get("status") or "",
             "season": meta.get("aufenthalt") or "",
@@ -452,7 +509,7 @@ def main():
         if de_name not in species_map:
             species_map[de_name] = {
                 "species_de": de_name,
-                "species_en": "",
+                "species_en": EBIRD_ENGLISH_NAMES.get(de_name, ""),
                 "icon": icon_file,
                 "status": "",
                 "season": "",

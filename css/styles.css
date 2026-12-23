@@ -428,6 +428,24 @@ button {
   border: 1px solid var(--amber-border);
 }
 
+.badge-ebird-done {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #38bdf8;
+}
+
+[data-theme="night"] .badge-ebird-done {
+  background: #0c2d48;
+  color: #7dd3fc;
+  border-color: #0284c7;
+}
+
+.badge-ebird-ready {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+}
+
 .walk-card-bottom {
   display: flex;
   align-items: center;
@@ -538,6 +556,40 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+.walk-subbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.ebird-subbar-btn {
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #0284c7;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+[data-theme="night"] .ebird-subbar-btn {
+  background: #0c2d48;
+  color: #7dd3fc;
+  border-color: #38bdf8;
+}
+
+.ebird-subbar-btn.is-exported {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
 }
 
 .finish-walk-btn {
@@ -1517,6 +1569,98 @@ button {
 .share-opt-desc {
   font-size: 0.78rem;
   color: var(--text-secondary);
+}
+
+/* --- eBird Status-Karte & Export-Modal --- */
+.ebird-status-card {
+  background: var(--bg-surface);
+  border: 2px solid #0284c7;
+  border-radius: var(--radius-lg);
+  padding: 13px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ebird-status-card.is-exported {
+  border-color: var(--brand-accent);
+  background: var(--brand-soft);
+}
+
+.ebird-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ebird-card-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ebird-card-sub {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+.btn-ebird-upload {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+}
+
+.btn-ebird-upload:active {
+  transform: scale(0.98);
+}
+
+.btn-ebird-upload.is-disabled-look {
+  opacity: 0.88;
+}
+
+.ebird-form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ebird-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-app);
+  border: 1.5px solid var(--border-color);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.ebird-check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--brand-primary);
+  flex-shrink: 0;
 }
 
 /* --- Kurze Status-Meldungen (Snackbar) --- */

@@ -46,5 +46,5 @@ Die App öffnet sich sofort unter `http://localhost:8080`.
 * `js/gps.js` – GPS-Vorwärmung beim App-Start & automatische Koordinaten-Nachschärfung
 * `js/speech-parser.js` – Deutscher Kurzphrasen-, Zahlwort- & Phonetik-Parser + Web Speech API
 * `js/map-view.js` – Interaktive Touch-Karte mit runden Vogel-Foto-Pins, Anzahl-Badges & Pin-Auffächerung
-* `js/export-import.js` – `.birdy.json`-Export/Import, 1-Klick-WhatsApp-Link (`#import=...`), Textbericht, Excel-CSV & Gesamt-Backup
+* `js/export-import.js` – `.birdy.json`-Export/Import, 1-Klick-WhatsApp-Link (`#import=...`), eBird-Record-CSV-Export (inkl. Doppel-Export-Schutz), Textbericht, Excel-CSV & Gesamt-Backup
 * `tools/build_bird_catalog.py` – Generator zum Aktualisieren des Artenkatalogs bei Änderungen an `dictionary.json` oder `bird_icons/`
